@@ -124,7 +124,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `40f62cc7` (pull requests 1 to 5 merged).
+- `origin/main` is at merge commit `437679b1` (pull requests 1 to 6 merged).
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -332,5 +332,33 @@ Server weaknesses, relevant only if it is ever deployed:
 - Eric asked to push. Committed this entry and pushed `cleanup-and-fixes` (animation commit `8eeadc2a`). No pull request opened, `main` not changed.
 
 ### 2026-12-03, session 1 (animation pull request)
+- Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
+- Committed this entry and pushed first.
+
+### 2026-12-03, session 1 (Auto-fix on pull request 6)
+- Turned on Auto-fix at Eric's request.
+- Status at that time: 2 checks passing, none failing or pending, mergeable. Not merged.
+- This entry is not committed, to avoid restarting the checks.
+
+### Auto-fix event: deployment comment on pull request 6
+- A Vercel bot comment reported deployment status. It asked for no change; no code changes, replies or pushes.
+- This entry is not committed.
+
+### Auto-fix event: Cloudflare comment on pull request 6
+- Cloudflare Pages reported a successful deployment of commit `40600f5`. No change requested; no code changes, replies or pushes.
+- Branch preview: https://cleanup-and-fixes.portfolio-hqq.pages.dev (not opened).
+- This entry is not committed.
+
+### 2026-12-03, session 1 (merge of pull request 6)
+- Eric asked to merge. All 3 checks passed on `40600f50` and it was mergeable.
+- Merged into `main` with merge commit `437679b1`. The branch was not deleted; local `main` was not updated.
+- Verified: `origin/main` has the same files as the merged branch head. Live site not opened.
+- This entry and the Auto-fix entries were committed afterwards (next entry).
+
+### 2026-12-03, session 1 (commit notes after pull request 6)
+- Request: commit and push `session.md`.
+- Committed it on `cleanup-and-fixes` and pushed. `main` was not changed.
+
+### 2026-12-03, session 1 (second notes pull request)
 - Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
 - Committed this entry and pushed first.
