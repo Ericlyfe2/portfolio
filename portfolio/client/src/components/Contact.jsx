@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import Icon from './Icon'
+import { Card3D } from './ThreeD'
 
 const links = [
   { icon: 'fa-phone', box: 'bg-neon/10 text-neon', label: 'Phone', sub: '+233 596 651 140', href: 'tel:+233596651140' },
@@ -26,13 +27,13 @@ export default function Contact() {
         style={{ maskImage: 'radial-gradient(70% 60% at 50% 40%, #000, transparent 80%)' }} />
 
       <div className="relative">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-12">
+        <Card3D tilt={0} className="mb-12">
           <p className="eyebrow mb-3">// get in touch</p>
           <h2 className="text-step-3 md:text-step-4 font-bold">Let&apos;s <span className="gradient-text">Connect</span></h2>
-        </motion.div>
+        </Card3D>
 
         <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <motion.div initial={{ opacity: 0, x: -32 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+          <Card3D side={-1} tilt={0}>
             <h3 className="text-step-2 font-semibold mb-4">Open to Opportunities</h3>
             <p className="text-ink-2 leading-relaxed mb-8">
               Based in Accra, Greater Accra Region, Ghana. Always happy to connect about cybersecurity,
@@ -51,7 +52,7 @@ export default function Contact() {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
-                  className="group flex items-center gap-4 p-4 glass rounded-ctl hover:border-cyan/35 transition-all duration-200"
+                  className="group flex items-center gap-4 p-4 glass rounded-ctl hover:border-cyan/35 transition-colors duration-200"
                   whileHover={{ x: 5 }}
                 >
                   <span className={`w-11 h-11 rounded-ctl grid place-items-center shrink-0 ${box}`}>
@@ -65,15 +66,11 @@ export default function Contact() {
                 </motion.a>
               ))}
             </div>
-          </motion.div>
+          </Card3D>
 
-          <motion.div
-            initial={{ opacity: 0, x: 32 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            className="glass rounded-card p-8"
-          >
+          {/* No mouse tilt here: a form should hold still while being filled in. */}
+          <Card3D side={1} tilt={0}>
+          <div className="glass rounded-card p-8">
             <h3 className="text-step-1 font-semibold mb-6">Send a Message</h3>
 
             <form action="https://api.staticforms.dev/submit" method="POST" className="space-y-5">
@@ -107,7 +104,8 @@ export default function Contact() {
                 <Icon name="fa-paper-plane" size={15} /> Send Message
               </motion.button>
             </form>
-          </motion.div>
+          </div>
+          </Card3D>
         </div>
       </div>
     </section>

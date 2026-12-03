@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import TrueFocus from './TrueFocus'
 import Icon from './Icon'
+import { Card3D } from './ThreeD'
 
 const topSkills = ['Bash', 'Internet Security', 'Cybersecurity']
 
@@ -44,27 +45,13 @@ const tone = {
   orange: { box: 'bg-orange-400/10 text-orange-400', bar: 'from-orange-400 to-orange-600' },
 }
 
-const card = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i) => ({
-    opacity: 1, y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-  }),
-}
-
-const section = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }
-
 function SkillCard({ skill, index }) {
   const t = tone[skill.tone]
   return (
-    <motion.div
-      custom={index}
-      variants={card}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-40px' }}
-      className="group relative glass rounded-card p-7 overflow-hidden
-        hover:shadow-glow hover:-translate-y-1 transition-all duration-200"
+    <Card3D side={index % 2 ? 1 : -1} lag={(index % 2) * 0.08}>
+    <div
+      className="group relative h-full glass rounded-card p-7 overflow-hidden
+        hover:shadow-glow transition-shadow duration-200"
     >
       <span
         className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${t.bar}
@@ -83,14 +70,15 @@ function SkillCard({ skill, index }) {
           </span>
         ))}
       </div>
-    </motion.div>
+    </div>
+    </Card3D>
   )
 }
 
 export default function Skills() {
   return (
     <section id="skills" className="relative section-pad bg-bg-base">
-      <motion.div variants={section} initial="hidden" whileInView="visible" viewport={{ once: true }} className="mb-12">
+      <Card3D tilt={0} className="mb-12">
         <p className="eyebrow mb-3">// expertise</p>
         <h2 className="text-step-3 md:text-step-4 font-bold mb-4">
           <TrueFocus
@@ -106,9 +94,10 @@ export default function Skills() {
         <p className="text-ink-2 max-w-lg leading-relaxed">
           Cybersecurity, networking, data, development, and Web3 — aligned with my work at VRA, GRA, and KNUST.
         </p>
-      </motion.div>
+      </Card3D>
 
-      <motion.div variants={section} initial="hidden" whileInView="visible" viewport={{ once: true }} className="glass rounded-card p-7 mb-8">
+      <Card3D tilt={3} className="mb-8">
+      <div className="glass rounded-card p-7">
         <p className="eyebrow mb-3">// top skills</p>
         <div className="flex flex-wrap gap-2">
           {topSkills.map((s, i) => (
@@ -126,7 +115,8 @@ export default function Skills() {
             </motion.span>
           ))}
         </div>
-      </motion.div>
+      </div>
+      </Card3D>
 
       <div className="grid sm:grid-cols-2 gap-6 mb-10">
         {skills.map((skill, i) => (
@@ -134,7 +124,8 @@ export default function Skills() {
         ))}
       </div>
 
-      <motion.div variants={section} initial="hidden" whileInView="visible" viewport={{ once: true }} className="glass rounded-card p-7">
+      <Card3D tilt={3}>
+      <div className="glass rounded-card p-7">
         <p className="eyebrow mb-3">// languages</p>
         <div className="flex flex-wrap gap-2">
           {languages.map((lang, i) => (
@@ -152,7 +143,8 @@ export default function Skills() {
             </motion.span>
           ))}
         </div>
-      </motion.div>
+      </div>
+      </Card3D>
     </section>
   )
 }

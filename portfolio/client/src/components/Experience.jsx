@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import Icon from './Icon'
+import { Card3D } from './ThreeD'
 
 const jobs = [
   {
@@ -53,17 +54,13 @@ const jobs = [
   },
 ]
 
-const item = {
-  hidden: { opacity: 0, x: -24 },
-  visible: (i) => ({ opacity: 1, x: 0, transition: { delay: i * 0.12, duration: 0.5, ease: [0.16, 1, 0.3, 1] } }),
-}
-
 function TimelineItem({ job, index }) {
   return (
-    <motion.div custom={index} variants={item} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-40px' }} className="relative pl-9 pb-11 last:pb-0">
+    <div className="relative pl-9 pb-11 last:pb-0">
       <span className={`absolute left-[-5px] top-1.5 w-3 h-3 rounded-full border-2 border-bg-2 ${job.dot} shadow-glow-sm`} />
 
-      <motion.div className="glass rounded-card p-7 hover:shadow-glow transition-all duration-200" whileHover={{ x: 5 }}>
+      <Card3D side={index % 2 ? 1 : -1} tilt={4}>
+      <div className="glass rounded-card p-7 hover:shadow-glow transition-shadow duration-200">
         <div className="flex flex-wrap justify-between items-start gap-3 mb-2">
           <span className="text-step-1 font-semibold">{job.role}</span>
           <span className={`px-3 py-1 rounded-pill text-[0.72rem] font-medium border ${job.badge.cls}`}>
@@ -102,21 +99,22 @@ function TimelineItem({ job, index }) {
             </span>
           ))}
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+      </Card3D>
+    </div>
   )
 }
 
 export default function Experience() {
   return (
     <section id="experience" className="relative section-pad bg-bg-2">
-      <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-12">
+      <Card3D tilt={0} className="mb-12">
         <p className="eyebrow mb-3">// experience</p>
         <h2 className="text-step-3 md:text-step-4 font-bold mb-4">Work <span className="gradient-text">Experience</span></h2>
         <p className="text-ink-2 max-w-lg leading-relaxed">
           Internships in cybersecurity and data, plus academic leadership at KNUST.
         </p>
-      </motion.div>
+      </Card3D>
 
       <div className="relative pl-4 border-l-2" style={{ borderImage: 'linear-gradient(to bottom, #22d3ee, #7c3aed, transparent) 1' }}>
         {jobs.map((job, i) => (

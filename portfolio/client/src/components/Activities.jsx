@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion'
 import Icon from './Icon'
+import { Card3D } from './ThreeD'
 
 const activities = [
   {
@@ -121,23 +121,11 @@ const tone = {
   orange: 'bg-orange-400/10 text-orange-400',
 }
 
-const card = {
-  hidden: { opacity: 0, y: 32 },
-  visible: (i) => ({ opacity: 1, y: 0, transition: { delay: i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] } }),
-}
-
 function ActivityCard({ activity, index }) {
   const hasBullets = Array.isArray(activity.bullets)
   return (
-    <motion.div
-      custom={index}
-      variants={card}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-30px' }}
-      className="group relative flex flex-col glass rounded-card p-7 overflow-hidden hover:shadow-glow transition-all duration-200"
-      whileHover={{ y: -8 }}
-    >
+    <Card3D side={(index % 3) - 1} lag={(index % 3) * 0.07}>
+    <div className="group relative h-full flex flex-col glass rounded-card p-7 overflow-hidden hover:shadow-glow transition-shadow duration-200">
       <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan to-purple scale-x-0 group-hover:scale-x-100 origin-left transition-transform ease-out" />
 
       <div className="flex items-center justify-between gap-3 mb-5">
@@ -183,7 +171,8 @@ function ActivityCard({ activity, index }) {
           </span>
         ))}
       </div>
-    </motion.div>
+    </div>
+    </Card3D>
   )
 }
 
@@ -193,7 +182,7 @@ export default function Activities() {
       <div className="absolute inset-0 radial-glow pointer-events-none" aria-hidden="true" />
 
       <div className="relative">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-12">
+        <Card3D tilt={0} className="mb-12">
           <p className="eyebrow mb-3">// highlights</p>
           <h2 className="text-step-3 md:text-step-4 font-bold mb-4">
             Achievements, <span className="gradient-text">Projects &amp; Certifications</span>
@@ -201,7 +190,7 @@ export default function Activities() {
           <p className="text-ink-2 max-w-lg leading-relaxed">
             Certifications, awards, and projects that round out my profile beyond the classroom.
           </p>
-        </motion.div>
+        </Card3D>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {activities.map((a, i) => (

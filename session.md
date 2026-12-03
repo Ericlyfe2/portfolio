@@ -40,7 +40,7 @@ A one-page personal portfolio for Eric Asante (Software Engineering & Cybersecur
 portfolio/                    repo root
 ├── session.md                this file
 ├── CLAUDE.md                 tells future sessions to keep this file updated
-├── .opencode/skills/         project notes for the OpenCode tool (untracked)
+├── .opencode/skills/         project notes for the OpenCode tool
 ├── .playwright-mcp/          browser test logs (ignored)
 ├── ui-audit/                 3 screenshots from a UI check (ignored)
 └── portfolio/
@@ -50,8 +50,9 @@ portfolio/                    repo root
     │   ├── src/
     │   │   ├── main.jsx, App.jsx, index.css
     │   │   ├── components/
+    │   │   ├── lib/ (sectionTop.js, motion.js)
     │   │   └── context/ThemeContext.jsx
-    │   ├── public/           favicon.svg and 3 .webp images
+    │   ├── public/           favicon.svg and 4 .webp images
     │   ├── dist/             build output (committed to git)
     │   └── vite / tailwind / postcss / vercel / shadcn config
     └── server/index.js       Express contact API
@@ -82,38 +83,25 @@ React 18 (JSX, no TypeScript), Vite 8, Tailwind CSS 3, framer-motion, `motion` (
 
 There is no router. Navigation is smooth scrolling to section ids.
 
-### Active components
+### Scroll and 3D animations
 
-| Component | Section id | What it shows |
-|---|---|---|
-| `Navbar` | | Fixed header, highlights the current section, mobile menu, theme toggle |
-| `Hero` | `hero` | Name, typewriter line (5 phrases), buttons (Experience, Contact, WhatsApp), 4 stats |
-| `About` | `about` | `ProfileCard` with photo, summary, skill chips |
-| `Skills` | `skills` | Animated `TrueFocus` heading, top skills, 4 skill cards, languages (English, French, Twi) |
-| `Experience` | `experience` | Timeline: KNUST Academic Board head (2025/26), VRA intern (Oct to Dec 2025), GRA intern (2024) |
-| `Education` | `education` | BSc Computer Science, KNUST, Sep 2022 to Sep 2026, completed |
-| `EventGallery` | `gallery` | 2 photos (community event, DevFest Accra) |
-| `Activities` | `activities` | 8 cards: certifications, award, GlobalBridge, Noventra Technologies, Crescendo, leadership roles |
-| `Contact` | `contact` | Phone, WhatsApp, email, LinkedIn, GitHub, and a message form |
-| `Footer` | | Logo, copyright, social links |
-| `ParticleCanvas` | | 2D canvas of drifting linked dots that react to the mouse |
+`components/ScrollFX.jsx`:
+- `ScrollProgress`: gradient progress bar along the top.
+- `ScrollScene`: each section from `About` to `Contact` swings in as a 3D panel from alternating sides and reverses when scrolling back up.
+- `ScrollBand`: two bands of oversized words that slide in opposite directions and roll over in 3D, with two tumbling cubes. Their words are set in `App.jsx`.
 
-Helpers: `Icon` (maps old Font Awesome names to lucide icons; unknown names render nothing), `ThemeToggle`, `ProfileCard` (tilt and glow turned off in `About`), `TrueFocus`.
+`components/ThreeD.jsx`:
+- `Card3D`: headings and cards flip up out of the page as they scroll into view. Used in every section after the hero.
+- `Tilt`: leans toward the mouse with a glare. Mouse only; off on the contact form.
+- `Cube`: CSS wireframe cube (styles at the end of `index.css`).
 
-**Content is hard-coded** in arrays at the top of each section file. To change text, edit the matching component. A new icon name must also be added to `Icon.jsx`.
+`Hero`: 3D flip-in text, a floating photo that tilts with the mouse and has a label in front of it, cubes (1024px and wider), and scroll parallax with a 3D turn (1024px and wider).
 
-### Theme and styling
+Smoothness: scroll-linked motion uses the soft spring in `lib/motion.js` and changes only transform and opacity. Do not put `transition-all` on an element that framer-motion moves; the two fight and stutter.
 
-- Dark is the default. Light mode adds the `.light` class on `<html>`.
-- The choice is saved in `localStorage` under `theme`.
-- Switching uses the View Transitions API (circular wipe), skipped for reduced motion or unsupported browsers.
-- Colours are CSS variables (RGB channels) in `index.css`, exposed as Tailwind colours in `tailwind.config.js`.
-- Fonts: Space Grotesk and JetBrains Mono from Google Fonts.
-- Shared classes: `section-pad`, `glass`, `gradient-text`, `grid-bg`, `eyebrow`, `radial-glow`.
+All of this is switched off when the visitor's system asks for reduced motion.
 
-### Unused code
-
-None among source files: everything under `client/src` is reachable from `main.jsx`. On 2026-12-03, 24 unused components, 3 CSS files, `HyperSpeedPresets.js`, 2 hooks and the packages `@react-three/drei`, `@react-three/fiber`, `axios`, `gsap`, `ogl`, `react-scroll` and `three` were removed. They can be recovered from git history.
+To find a section's position, use `lib/sectionTop.js`, not `offsetTop` or the section's own rectangle: the animated wrapper distorts those.
 
 ---
 
@@ -136,7 +124,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `409a2b00`: the redesign (pull request 1) and the cleanup (pull request 2) are both merged. The local `main` branch has since been updated to match.
+- `origin/main` is at merge commit `40f62cc7` (pull requests 1 to 5 merged).
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -153,6 +141,7 @@ Server weaknesses, relevant only if it is ever deployed:
 | Low | `About` passes no `iconUrl` or `grainUrl` to `ProfileCard`, so placeholder strings end up in CSS |
 | Low | Saved light theme is applied after React loads, so a dark flash is likely |
 | Low | Server weaknesses (section 4) |
+| Low | At about 800px wide the navbar logo runs into the first link |
 | Note | `.opencode/skills/portfolio/SKILL.md` is outdated (mentions removed components and packages) |
 | Note | The Contact section lists different numbers for Phone and WhatsApp. Confirm this is intended |
 
@@ -160,6 +149,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 7. What was and was not checked
 
+- Scroll animations (2026-12-03): checked in a local preview at 1280x800 and phone width, see the log. Not checked on a real phone or in other browsers.
 - Checked in a local browser: gallery captions and contact links in light mode, the education card, page text for the new dates, no console errors.
 - Not checked: mobile layout, form delivery, external links, the production site.
 
@@ -305,5 +295,42 @@ Server weaknesses, relevant only if it is ever deployed:
 - Eric asked to push. Committed this entry and pushed `cleanup-and-fixes`. No pull request opened, `main` not changed.
 
 ### 2026-12-03, session 1 (robotics photo pull request)
+- Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
+- Committed this entry and pushed first.
+
+### 2026-12-03, session 1 (merge of pull request 5)
+- Eric approved merging. All 3 checks passed on `ebf0a6ee`; merged into `main` as `40f62cc7`.
+- Vercel and Cloudflare Pages reported success for the merge. Live site not opened.
+- Updated sections 3, 5 and 6 of this file. These edits are not committed; local `main` was not updated.
+
+### 2026-12-03, session 1 (scroll animations)
+- Request: add massive visible animations when scrolling.
+- Added `components/ScrollFX.jsx` and `lib/sectionTop.js`; edited `App.jsx`, `Navbar.jsx`, `About.jsx` and `Hero.jsx` (details in section 3).
+- Hero parallax is limited to screens 1024px and wider: on a phone it pushed the stats and photo away while they were being read.
+- Verified: build to a temporary folder passed; in the local preview at 1280x800: progress bar, word bands, section fly-in, hero parallax, navigation to Skills, Gallery and Contact, and the last section fully settled at the page bottom. At 375px: no horizontal overflow, section fly-in, mobile menu navigation to Experience. No console errors on a fresh load.
+- Used a temporary `.claude/launch.json` for the preview, then removed it.
+- Not committed or pushed. `client/dist` not rebuilt, so the live site is unchanged.
+
+### 2026-12-03, session 1 (commit request, stopped)
+- Eric asked to commit the working tree, then stopped the command while it was running and asked for more animation instead.
+- The stopped command had rebuilt `client/dist`; that build output was restored to the last commit. Nothing was committed.
+
+### 2026-12-03, session 1 (3D animations)
+- Request: add more animation, make it 3D and very smooth.
+- Added `components/ThreeD.jsx` and `lib/motion.js`; rewrote `ScrollFX.jsx`; edited `Hero`, `About`, `Skills`, `Experience`, `Education`, `EventGallery`, `Activities`, `Contact` and `index.css` (details in section 3). No new packages.
+- Verified: build to a temporary folder passed. Local preview at 1280x800: hero, section and card entrances, mouse tilt on a card, navigation to Skills, Experience and Education with cards settled, contact cards settled at the page bottom, no horizontal overflow, no console errors. A 12-second automated scroll of the whole page on this computer had a median frame time of 16.7 ms and 99th percentile 33.4 ms. At 375px: no horizontal overflow, contact cards settled, no console errors.
+- The small hero cube was moved after the screenshots; the build was rerun, the position was not re-viewed.
+- Not checked: real phone, other browsers, reduced-motion mode.
+- Used a temporary `.claude/launch.json`, then removed it.
+- Not committed or pushed. `client/dist` not rebuilt, so the live site is unchanged.
+
+### 2026-12-03, session 1 (commit animations)
+- Request: commit the working tree changes.
+- Rebuilt `client/dist` and committed it with the scroll and 3D animation source and these notes on `cleanup-and-fixes`. Not pushed, so the live site is unchanged.
+
+### 2026-12-03, session 1 (push animations)
+- Eric asked to push. Committed this entry and pushed `cleanup-and-fixes` (animation commit `8eeadc2a`). No pull request opened, `main` not changed.
+
+### 2026-12-03, session 1 (animation pull request)
 - Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
 - Committed this entry and pushed first.
