@@ -281,3 +281,7 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-03, session 1 (commit and push all)
 - Request: commit and push everything.
 - Rebuilt `client/dist`. Committed the hero photo change, the rebuilt output, these notes and `.opencode/` (previously untracked) on `cleanup-and-fixes`, and pushed. `main` was not changed.
+
+### 2026-12-03, session 1 (photo pull request)
+- Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
+- Committed this entry and pushed first.
