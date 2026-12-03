@@ -285,3 +285,25 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-03, session 1 (photo pull request)
 - Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
 - Committed this entry and pushed first.
+
+### 2026-12-03, session 1 (merge of pull request 4)
+- Eric approved merging. All 3 checks passed on `30efd290`; merged into `main` as `bbbd1068`.
+- Live site not checked. This entry is not committed.
+
+### 2026-12-03, session 1 (robotics photo in gallery)
+- Request: add a photo of Eric and a friend at a robotics competition held with Telecel, beside the gallery heading.
+- Added `public/gallery-robotics-challenge.webp` and a `featured` card beside the heading in `EventGallery.jsx` (below the heading on narrow screens). Caption: Robotics for Good Youth Challenge, in collaboration with Telecel, 16 May 2026 (name and date read from the banner in the photo).
+- Verified: build to a temporary folder passed; local preview at 1280x800 and phone width.
+- Noticed: at about 800px wide the navbar logo runs into the first link. Not changed.
+- Not committed or pushed. `client/dist` not rebuilt.
+
+### 2026-12-03, session 1 (commit robotics photo)
+- Request: commit the working tree changes.
+- Rebuilt `client/dist` and committed it with the gallery change, the new photo and these notes on `cleanup-and-fixes`. Not pushed.
+
+### 2026-12-03, session 1 (push robotics photo)
+- Eric asked to push. Committed this entry and pushed `cleanup-and-fixes`. No pull request opened, `main` not changed.
+
+### 2026-12-03, session 1 (robotics photo pull request)
+- Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
+- Committed this entry and pushed first.
