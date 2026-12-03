@@ -228,3 +228,6 @@ Server weaknesses, relevant only if it is ever deployed:
 - Light mode: gallery captions are now light on the dark overlay; the GitHub contact icon follows the theme colour.
 - Added `.playwright-mcp/` and `ui-audit/` to `.gitignore`. Rebuilt `client/dist`.
 - Used a temporary `.claude/launch.json` for the local preview, then removed it.
+- Verified: fresh clone of the branch, `npm ci` and `npm run build` pass without committed `node_modules`.
+- `npm audit`: 4 high in production dependencies (includes `vite`), 25 total (9 moderate, 14 high, 2 critical). Not fixed.
+- Pushed `cleanup-and-fixes`. No pull request opened for it, not merged.
