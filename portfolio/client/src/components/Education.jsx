@@ -8,7 +8,7 @@ const entries = [
     institution: 'Kwame Nkrumah University of Science and Technology',
     location: 'Kumasi, Ghana',
     period: 'Sep 2022 – Sep 2026',
-    status: 'In Progress',
+    status: 'Completed',
     tags: ['Computer Science', 'BSc', 'KNUST'],
   },
 ]
@@ -49,9 +49,9 @@ function EducationCard({ entry }) {
             <Icon name="fa-calendar" size={14} className="text-cyan" /> {entry.period}
           </span>
           {entry.status && (
-            <motion.span className="flex items-center gap-1.5 text-neon font-medium" animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 2, repeat: Infinity }}>
+            <span className="flex items-center gap-1.5 text-neon font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-neon" /> {entry.status}
-            </motion.span>
+            </span>
           )}
         </div>
 

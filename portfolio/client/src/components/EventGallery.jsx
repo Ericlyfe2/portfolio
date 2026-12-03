@@ -43,7 +43,7 @@ function GalleryCard({ item, index }) {
             style={{ background: 'linear-gradient(180deg, transparent 55%, rgba(5,7,13,0.9) 100%)' }} />
           <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 z-10">
             <h3 className="text-step-1 font-semibold text-white drop-shadow-sm mb-1">{item.title}</h3>
-            <p className="text-[0.85rem] text-ink-2 leading-relaxed max-w-md">{item.subtitle}</p>
+            <p className="text-[0.85rem] text-white/80 leading-relaxed max-w-md">{item.subtitle}</p>
           </div>
         </div>
       </motion.div>

@@ -27,7 +27,7 @@ export default function About() {
           <div className="max-w-[340px] w-full">
             <ProfileCard
               name="Eric Asante"
-              title="Software Engineering & Cybersecurity Intern"
+              title="Software Engineering & Cybersecurity"
               handle="Ericlyfe2"
               status="Open to opportunities"
               contactText="Contact Me"
@@ -50,21 +50,21 @@ export default function About() {
           </motion.h2>
 
           <motion.p variants={item} className="text-ink-2 text-[0.92rem] leading-relaxed mb-6 border-l-2 border-cyan/40 pl-4">
-            Software Engineering &amp; Cybersecurity Intern @ Volta River Authority · Final-year BSc
-            Computer Science @ KNUST · Full-stack developer in Python, C#/.NET, Node.js, MySQL &amp; MongoDB
+            Software Engineering &amp; Cybersecurity · BSc Computer Science graduate,
+            KNUST · Full-stack developer in Python, C#/.NET, Node.js, MySQL &amp; MongoDB
             <span className="block text-ink-3 mt-1">Accra, Greater Accra Region, Ghana</span>
           </motion.p>
 
           <motion.h3 variants={item} className="text-step-1 font-semibold text-ink mb-2">Summary</motion.h3>
           <motion.p variants={item} className="text-ink-2 leading-relaxed mb-4">
-            I build and secure applications inside a national critical-infrastructure environment at
-            the Volta River Authority (DTI Office), and previously administered networks, servers and
+            I built and secured applications inside a national critical-infrastructure environment at
+            the Volta River Authority (DTI Office), and before that administered networks, servers and
             firewalls at the Ghana Revenue Authority.
           </motion.p>
           <motion.p variants={item} className="text-ink-2 leading-relaxed mb-6">
             I work across the stack in Python, C#/.NET and Node.js, with working knowledge of cloud
             platforms, network infrastructure and information security — and I lead: elected by 500+
-            students and now heading my department&apos;s Academic Board.
+            students and later heading my department&apos;s Academic Board.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-wrap gap-2">

@@ -103,9 +103,9 @@ const activities = [
     tag: { label: 'Leadership', cls: 'bg-blue-500/10 text-blue-400 border border-blue-500/25' },
     tone: 'purple',
     icon: 'fa-users',
-    date: 'Jan 2023 – Present',
+    date: 'Jan 2023 – Sep 2026',
     title: 'Course Representative, Class of 2026',
-    desc: 'Elected liaison for 500+ students; present course feedback to faculty and represent the class at departmental and academic board meetings.',
+    desc: 'Elected liaison for 500+ students; presented course feedback to faculty and represented the class at departmental and academic board meetings.',
     footer: [
       { icon: 'fa-users', label: '500+ students' },
       { icon: 'fa-comment-dots', label: 'Course feedback' },

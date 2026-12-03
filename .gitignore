@@ -5,3 +5,7 @@
 
 # Dependencies
 node_modules/
+
+# Local tool output
+.playwright-mcp/
+ui-audit/
