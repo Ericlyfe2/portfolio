@@ -7,20 +7,20 @@ Do not put passwords, keys or other secret values in this file.
 
 ---
 
-## 1. Urgent: email credentials are public
+## 1. Email credentials exposed in git history
 
-- `portfolio/client/.env` and `portfolio/server/.env` are committed to git and present on `origin/main`.
+- `portfolio/client/.env` and `portfolio/server/.env` were committed to git. They are removed from `main` as of pull request 1 but remain in history.
 - The GitHub repository `Ericlyfe2/portfolio` is **public**.
 - Both files contain `SMTP_USER` and `SMTP_PASS`. The values were not printed or copied. Their shape (a 16-character password, not a placeholder) suggests a real Gmail app password. It was not tested.
 
-**Consequence:** if the password is real, anyone can read it and send mail as that account.
+**Consequence:** anyone can read the old values. They could only be used while that password was active.
 
 **Fix, in order:**
 1. Revoke the app password in the Google account and create a new one if still needed. This is the step that actually closes the hole.
 2. Add a `.gitignore` and stop tracking both `.env` files.
 3. Optionally purge them from git history (rewrites history and needs a force push). This does not replace step 1.
 
-Status: Step 1 done: Eric reported on 2026-12-03 that the app password is revoked (not independently verified). Step 2 is on branch `redesign-and-env-cleanup`; `main` still tracks the files until it is merged. Step 3 not done, so the old values remain in history.
+Status: Step 1 done: Eric reported on 2026-12-03 that the app password is revoked (not independently verified). Step 2 done: `main` no longer tracks the files (pull request 1, merged). Step 3 not done, so the old values remain in history.
 
 After the removal is committed, pulling it into another clone will delete that clone's `.env` files, so keep a copy there.
 
@@ -141,8 +141,8 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- Local `main` matches `origin/main` (last commit `78bc80ff`).
-- **A large redesign is on branch `redesign-and-env-cleanup`** (not merged into `main`): source and asset changes, plus new files (`Icon.jsx`, `ThemeToggle.jsx`, `context/`, `useMediaQuery.js`, `.webp` images, `favicon.svg`). It adds light mode, new design tokens, lucide icons and WebP images in place of PNG.
+- `origin/main` is at merge commit `45f6af3c`. The local `main` branch is still at `78bc80ff`.
+- **The redesign is merged into `main`** (pull request 1): source and asset changes, plus new files (`Icon.jsx`, `ThemeToggle.jsx`, `context/`, `useMediaQuery.js`, `.webp` images, `favicon.svg`). It adds light mode, new design tokens, lucide icons and WebP images in place of PNG.
 - `node_modules` is committed: 23,337 of 23,411 tracked files (counted before the `.env` removal). This is why `git status` is very noisy. The root `.gitignore` ignores new files there but does not untrack existing ones.
 - `client/dist` is also committed.
 - Production build: **passes** (Vite 8.0.3, Node 24.19.0). JS 438 kB (142 kB gzip), CSS 38 kB.
@@ -154,8 +154,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 | Priority | Issue |
 |---|---|
-| Low | Revoked SMTP credentials still in git history and on `main` (section 1) |
-| High | Redesign branch not yet merged into `main` |
+| Low | Revoked SMTP credentials still in git history (section 1) |
 | High | `node_modules` and `dist` still tracked |
 | Medium | Dates may be outdated for December 2026: education "Sep 2022 – Sep 2026, In Progress", "Final-year", "2025 / 2026 Current", VRA "Present". Needs Eric to confirm |
 | Medium | Light mode, from reading the code: gallery captions use dark text over a dark overlay, and the GitHub contact icon is white on a light background |
@@ -211,3 +210,21 @@ Server weaknesses, relevant only if it is ever deployed:
 - Request: open a pull request from `redesign-and-env-cleanup` into `main`, ready for review.
 - Committed this log entry, pushed, and opened the pull request. Not merged.
 - `node_modules` changes and the local tool folders stay uncommitted.
+
+### 2026-12-03, session 1 (Auto-fix)
+- Turned on Auto-fix for pull request 1 at Eric's request.
+- Status at that time: 3 checks passing, none failing or pending, mergeable. Not merged.
+- This entry is not committed yet, to avoid restarting the checks for a log line.
+
+### Auto-fix event: deployment comments on pull request 1
+- Two bot comments (Vercel and Cloudflare Pages) reported deployment status. Neither asked for a change.
+- No code changes, replies or pushes. Preview sites not opened.
+- Cloudflare Pages preview: https://redesign-and-env-cleanup.portfolio-hqq.pages.dev
+- This entry is not committed yet.
+
+### Merge of pull request 1
+- Eric asked to merge. All 3 checks were passing and it was mergeable.
+- Merged with a merge commit (`45f6af3c`) on 2026-12-03. The branch was not deleted.
+- Verified: `origin/main` no longer tracks either `.env` file; both are still on disk here.
+- Caution: do not run `git checkout main` while local `main` is old. It would overwrite the local `.env` files, and the following pull would delete them. Run `git fetch origin main:main` first.
+- Production site not checked in a browser. These latest log entries are not committed.
