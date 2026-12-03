@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Card3D } from './ThreeD'
 
 const shots = [
   {
@@ -23,17 +24,12 @@ const featured = {
   subtitle: 'AI and robotics competition in collaboration with Telecel · 16 May 2026.',
 }
 
-const card = {
-  hidden: { opacity: 0, y: 48, scale: 0.94 },
-  visible: (i) => ({ opacity: 1, y: 0, scale: 1, transition: { delay: i * 0.12, duration: 0.5, ease: [0.16, 1, 0.3, 1] } }),
-}
-
-function GalleryCard({ item, index }) {
+function GalleryCard({ item, side }) {
   return (
-    <motion.article custom={index} variants={card} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-40px' }}>
-      <motion.div
-        className="group relative overflow-hidden rounded-card glass border border-cyan/12 p-2 sm:p-3 transition-all duration-200"
-        whileHover={{ y: -8, boxShadow: '0 28px 60px -30px rgba(0,0,0,0.85)', borderColor: 'rgba(34,211,238,0.28)' }}
+    <Card3D side={side} tilt={12}>
+      <article
+        className="group relative overflow-hidden rounded-card glass border border-cyan/12 p-2 sm:p-3
+          hover:border-cyan/30 hover:shadow-glow transition-[border-color,box-shadow] duration-200"
       >
         <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan to-purple scale-x-0 group-hover:scale-x-100 origin-left transition-transform ease-out" />
 
@@ -54,8 +50,8 @@ function GalleryCard({ item, index }) {
             <p className="text-[0.85rem] text-white/80 leading-relaxed max-w-md">{item.subtitle}</p>
           </div>
         </div>
-      </motion.div>
-    </motion.article>
+      </article>
+    </Card3D>
   )
 }
 
@@ -66,22 +62,22 @@ export default function EventGallery() {
 
       <div className="relative">
         <div className="mb-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="max-w-2xl">
+          <Card3D tilt={0} side={-1} className="max-w-2xl">
             <p className="eyebrow mb-3">// moments</p>
             <h2 className="text-step-3 md:text-step-4 font-bold mb-4">Out in the <span className="gradient-text">community</span></h2>
             <p className="text-ink-2 leading-relaxed">
               Conferences, meetups, and the sponsors and peers that make Ghana&apos;s tech scene thrive.
             </p>
-          </motion.div>
+          </Card3D>
 
           <div className="w-full max-w-sm shrink-0 mx-auto lg:mx-0">
-            <GalleryCard item={featured} index={0} />
+            <GalleryCard item={featured} side={1} />
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 lg:gap-10 items-stretch">
           {shots.map((item, i) => (
-            <GalleryCard key={item.src} item={item} index={i} />
+            <GalleryCard key={item.src} item={item} side={i % 2 ? 1 : -1} />
           ))}
         </div>
       </div>

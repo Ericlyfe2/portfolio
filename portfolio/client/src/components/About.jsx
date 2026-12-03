@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import ProfileCard from './ProfileCard'
+import { Card3D } from './ThreeD'
+import sectionTop from '../lib/sectionTop'
 
 const chips = [
   'Bash', 'Cybersecurity', 'Internet Security', 'Python', 'C#', '.NET',
@@ -9,22 +11,16 @@ const chips = [
 
 const container = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }
 const item = {
-  hidden: { opacity: 0, x: -24 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+  hidden: { opacity: 0, x: -40, rotateY: -45, transformPerspective: 800 },
+  visible: { opacity: 1, x: 0, rotateY: 0, transformPerspective: 800, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
 }
 
 export default function About() {
   return (
     <section id="about" className="relative section-pad bg-bg-2">
       <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <motion.div
-          className="flex justify-center"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="max-w-[340px] w-full">
+        <div className="flex justify-center">
+          <Card3D side={-1} tilt={14} className="max-w-[340px] w-full">
             <ProfileCard
               name="Eric Asante"
               title="Software Engineering & Cybersecurity"
@@ -36,12 +32,12 @@ export default function About() {
               enableTilt={false}
               behindGlowEnabled={false}
               onContactClick={() => {
-                const el = document.getElementById('contact')
-                if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 60, behavior: 'smooth' })
+                const y = sectionTop('contact')
+                if (y !== null) window.scrollTo({ top: y - 60, behavior: 'smooth' })
               }}
             />
-          </div>
-        </motion.div>
+          </Card3D>
+        </div>
 
         <motion.div variants={container} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }}>
           <motion.p variants={item} className="eyebrow mb-3">// about me</motion.p>

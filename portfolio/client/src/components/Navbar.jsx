@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Icon from './Icon'
 import ThemeToggle from './ThemeToggle'
+import sectionTop from '../lib/sectionTop'
 
 const links = [
   { label: 'About', href: '#about' },
@@ -24,8 +25,8 @@ export default function Navbar() {
       setScrolled(window.scrollY > 24)
       const sections = ['about', 'skills', 'experience', 'education', 'gallery', 'activities', 'contact']
       for (const id of [...sections].reverse()) {
-        const el = document.getElementById(id)
-        if (el && window.scrollY >= el.offsetTop - NAV_H - 40) { setActive(id); break }
+        const sectionY = sectionTop(id)
+        if (sectionY !== null && window.scrollY >= sectionY - NAV_H - 40) { setActive(id); break }
       }
     }
     onScroll()
@@ -34,10 +35,9 @@ export default function Navbar() {
   }, [])
 
   const scrollTo = (id) => {
-    const el = document.getElementById(id)
-    if (!el) return
-    const top = el.getBoundingClientRect().top + window.scrollY - NAV_H + 1
-    window.scrollTo({ top, behavior: 'smooth' })
+    const sectionY = sectionTop(id)
+    if (sectionY === null) return
+    window.scrollTo({ top: sectionY - NAV_H + 1, behavior: 'smooth' })
     setMenuOpen(false)
   }
 

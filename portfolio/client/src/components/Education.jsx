@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import Icon from './Icon'
+import { Card3D } from './ThreeD'
 
 const entries = [
   {
@@ -13,18 +14,12 @@ const entries = [
   },
 ]
 
-const card = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } } }
-
 function EducationCard({ entry }) {
   return (
-    <motion.div
-      variants={card}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
+    <Card3D side={1} tilt={7}>
+    <div
       className="glass rounded-card p-8 md:p-10 flex flex-col md:flex-row gap-8 items-start md:items-center
-        hover:shadow-glow transition-all duration-200"
-      whileHover={{ y: -4 }}
+        hover:shadow-glow transition-shadow duration-200"
     >
       <motion.div
         className="w-20 h-20 shrink-0 rounded-card grid place-items-center text-4xl
@@ -64,20 +59,21 @@ function EducationCard({ entry }) {
           ))}
         </div>
       </div>
-    </motion.div>
+    </div>
+    </Card3D>
   )
 }
 
 export default function Education() {
   return (
     <section id="education" className="relative section-pad bg-bg-base">
-      <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-12">
+      <Card3D tilt={0} className="mb-12">
         <p className="eyebrow mb-3">// academic background</p>
         <h2 className="text-step-3 md:text-step-4 font-bold mb-4"><span className="gradient-text">Education</span></h2>
         <p className="text-ink-2 max-w-lg leading-relaxed">
           Undergraduate degree in Computer Science at KNUST.
         </p>
-      </motion.div>
+      </Card3D>
 
       <div className="max-w-2xl flex flex-col gap-6">
         {entries.map((entry) => (

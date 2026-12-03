@@ -1,6 +1,8 @@
-import { useEffect, useState, useRef } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useState, useRef, useSyncExternalStore } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import Icon from './Icon'
+import { Cube, Tilt } from './ThreeD'
+import sectionTop from '../lib/sectionTop'
 
 const phrases = [
   'Software Engineering & Cybersecurity',
@@ -46,6 +48,20 @@ function useTypewriter() {
   return text
 }
 
+/* True when the hero is side by side. Stacked on small screens, the parallax
+   would push the stats and photo away just as they are being read. */
+const wideQuery = '(min-width: 1024px)'
+function useWide() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(wideQuery)
+      mq.addEventListener('change', onChange)
+      return () => mq.removeEventListener('change', onChange)
+    },
+    () => window.matchMedia(wideQuery).matches,
+  )
+}
+
 function StatItem({ target, label, suffix = '' }) {
   return (
     <div className="min-w-[6.5rem]">
@@ -59,8 +75,8 @@ function StatItem({ target, label, suffix = '' }) {
 
 const container = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }
 const item = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+  hidden: { opacity: 0, y: 44, rotateX: -75, transformPerspective: 800 },
+  visible: { opacity: 1, y: 0, rotateX: 0, transformPerspective: 800, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } },
 }
 
 function MagneticButton({ children, className, href }) {
@@ -77,10 +93,9 @@ function MagneticButton({ children, className, href }) {
 
   const handleClick = (e) => {
     e.preventDefault()
-    const el = document.getElementById(href)
-    if (!el) return
-    const top = el.getBoundingClientRect().top + window.scrollY - 60
-    window.scrollTo({ top, behavior: 'smooth' })
+    const y = sectionTop(href)
+    if (y === null) return
+    window.scrollTo({ top: y - 60, behavior: 'smooth' })
   }
 
   return (
@@ -103,6 +118,18 @@ function MagneticButton({ children, className, href }) {
 
 export default function Hero() {
   const typed = useTypewriter()
+  const reduce = useReducedMotion()
+  const wide = useWide()
+  const k = wide ? 1 : 0
+  const { scrollY } = useScroll()
+  const textY = useTransform(scrollY, [0, 700], [0, -220 * k])
+  const textX = useTransform(scrollY, [0, 700], [0, -160 * k])
+  const fade = useTransform(scrollY, [150, 700], [1, 1 - k])
+  const photoY = useTransform(scrollY, [0, 700], [0, 160 * k])
+  const photoScale = useTransform(scrollY, [0, 700], [1, 1 + 0.3 * k])
+  const photoRotate = useTransform(scrollY, [0, 700], [0, 12 * k])
+  const textTurn = useTransform(scrollY, [0, 700], [0, 35 * k])
+  const photoTurn = useTransform(scrollY, [0, 700], [0, -40 * k])
 
   return (
     <section id="hero" className="relative min-h-screen flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-14 lg:gap-12 overflow-hidden section-pad pt-32 pb-28">
@@ -120,8 +147,14 @@ export default function Hero() {
           style={{ maskImage: 'radial-gradient(80% 60% at 50% 0%, #000, transparent 75%)' }} />
       </div>
 
+      <Cube size={84} duration={16} className="hidden lg:block right-[4%] top-24" />
+      <Cube size={46} duration={11} className="hidden lg:block left-[50%] top-28" />
+
       <motion.div
         className="relative z-10 w-full max-w-2xl"
+        style={reduce ? undefined : { x: textX, y: textY, opacity: fade, rotateY: textTurn, transformPerspective: 1200 }}
+      >
+      <motion.div
         variants={container}
         initial="hidden"
         animate="visible"
@@ -192,13 +225,20 @@ export default function Hero() {
           <StatItem target={500} suffix="+" label="Students represented" />
         </motion.div>
       </motion.div>
+      </motion.div>
 
-      <motion.figure
+      <motion.div
         className="relative z-10 w-full max-w-[20rem] xl:max-w-[25rem] shrink-0 lg:mr-[2vw]"
+        style={reduce ? undefined : { y: photoY, scale: photoScale, rotate: photoRotate, rotateY: photoTurn, transformPerspective: 1200 }}
+      >
+      <motion.figure
+        className="relative"
         initial={{ opacity: 0, y: 32 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       >
+        <div className={reduce ? undefined : 'float-3d'}>
+        <Tilt max={16}>
         <div className="absolute -inset-3 rounded-[1.75rem] bg-gradient-to-br from-cyan/30 to-purple/30 blur-2xl" aria-hidden="true" />
         <div className="relative glass rounded-card p-2 shadow-card">
           <img
@@ -209,7 +249,17 @@ export default function Hero() {
             className="w-full aspect-[4/5] object-cover object-[50%_18%] rounded-ctl"
           />
         </div>
+        {/* Sits in front of the photo, so it shifts further as the photo tilts. */}
+        <span
+          className="absolute left-3 sm:-left-5 bottom-8 glass rounded-pill px-4 py-2 text-[0.78rem] font-mono text-cyan shadow-card"
+          style={{ transform: 'translateZ(70px)' }}
+        >
+          KNUST · Computer Science
+        </span>
+        </Tilt>
+        </div>
       </motion.figure>
+      </motion.div>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 text-ink-3 text-[0.72rem] font-mono">
         <span>scroll</span>
