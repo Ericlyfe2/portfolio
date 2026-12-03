@@ -330,3 +330,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ### 2026-12-03, session 1 (push animations)
 - Eric asked to push. Committed this entry and pushed `cleanup-and-fixes` (animation commit `8eeadc2a`). No pull request opened, `main` not changed.
+
+### 2026-12-03, session 1 (animation pull request)
+- Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
+- Committed this entry and pushed first.
