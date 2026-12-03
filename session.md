@@ -261,3 +261,23 @@ Server weaknesses, relevant only if it is ever deployed:
 - Found local `main` already updated to `409a2b00` and checked out; both local `.env` files are present, so the earlier `git checkout main` caution no longer applies.
 - Vercel and Cloudflare Pages had reported success for merge `409a2b00`. Live site not opened.
 - Switched back to `cleanup-and-fixes` to commit this entry.
+
+### 2026-12-03, session 1 (merge request for pull request 3)
+- Eric approved merging once checks pass.
+- Not merged yet: Vercel checks passed, Cloudflare Pages was still building.
+- This entry is not committed, to avoid restarting the checks.
+
+### 2026-12-03, session 1 (merge of pull request 3)
+- All checks passed on `61af0a96`; merged into `main` as `fb6767ac`.
+- Local `main` was not updated. This entry and the previous one are not committed.
+
+### 2026-12-03, session 1 (photo in hero)
+- Request: put the graduation photo in the empty space of the hero section.
+- Edited `Hero.jsx`: framed photo to the right of the text on wide screens, below it on narrow ones. The scroll hint is now hidden on narrow screens so it does not collide with the photo.
+- The supplied picture is the same shot as the existing `public/profile.webp`, so that file is reused. It now appears in both the hero and the About card.
+- Verified: build to a temporary folder passed; local preview checked at 1280x800 and phone width (phone check was before the scroll hint change). No console errors.
+- Not committed or pushed. `client/dist` not rebuilt.
+
+### 2026-12-03, session 1 (commit and push all)
+- Request: commit and push everything.
+- Rebuilt `client/dist`. Committed the hero photo change, the rebuilt output, these notes and `.opencode/` (previously untracked) on `cleanup-and-fixes`, and pushed. `main` was not changed.
