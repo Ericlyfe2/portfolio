@@ -327,3 +327,6 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-03, session 1 (commit animations)
 - Request: commit the working tree changes.
 - Rebuilt `client/dist` and committed it with the scroll and 3D animation source and these notes on `cleanup-and-fixes`. Not pushed, so the live site is unchanged.
+
+### 2026-12-03, session 1 (push animations)
+- Eric asked to push. Committed this entry and pushed `cleanup-and-fixes` (animation commit `8eeadc2a`). No pull request opened, `main` not changed.
