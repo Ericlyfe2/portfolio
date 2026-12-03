@@ -15,6 +15,14 @@ const shots = [
   },
 ]
 
+/* Shown beside the section heading. */
+const featured = {
+  src: '/gallery-robotics-challenge.webp',
+  alt: 'Eric Asante and a friend in front of a Robotics for Good Youth Challenge banner.',
+  title: 'Robotics for Good Youth Challenge',
+  subtitle: 'AI and robotics competition in collaboration with Telecel · 16 May 2026.',
+}
+
 const card = {
   hidden: { opacity: 0, y: 48, scale: 0.94 },
   visible: (i) => ({ opacity: 1, y: 0, scale: 1, transition: { delay: i * 0.12, duration: 0.5, ease: [0.16, 1, 0.3, 1] } }),
@@ -57,13 +65,19 @@ export default function EventGallery() {
       <div className="absolute inset-0 grid-bg animate-gridpan pointer-events-none" style={{ maskImage: 'linear-gradient(180deg, #000, transparent 85%)' }} />
 
       <div className="relative">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-10 max-w-2xl">
-          <p className="eyebrow mb-3">// moments</p>
-          <h2 className="text-step-3 md:text-step-4 font-bold mb-4">Out in the <span className="gradient-text">community</span></h2>
-          <p className="text-ink-2 leading-relaxed">
-            Conferences, meetups, and the sponsors and peers that make Ghana&apos;s tech scene thrive.
-          </p>
-        </motion.div>
+        <div className="mb-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="max-w-2xl">
+            <p className="eyebrow mb-3">// moments</p>
+            <h2 className="text-step-3 md:text-step-4 font-bold mb-4">Out in the <span className="gradient-text">community</span></h2>
+            <p className="text-ink-2 leading-relaxed">
+              Conferences, meetups, and the sponsors and peers that make Ghana&apos;s tech scene thrive.
+            </p>
+          </motion.div>
+
+          <div className="w-full max-w-sm shrink-0 mx-auto lg:mx-0">
+            <GalleryCard item={featured} index={0} />
+          </div>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-8 lg:gap-10 items-stretch">
           {shots.map((item, i) => (
