@@ -206,3 +206,8 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-03, session 1 (push)
 - Eric reported the app password revoked and asked to push.
 - Pushing `redesign-and-env-cleanup` to `origin`, including this log entry. No pull request opened, nothing merged into `main`.
+
+### 2026-12-03, session 1 (pull request)
+- Request: open a pull request from `redesign-and-env-cleanup` into `main`, ready for review.
+- Committed this log entry, pushed, and opened the pull request. Not merged.
+- `node_modules` changes and the local tool folders stay uncommitted.
