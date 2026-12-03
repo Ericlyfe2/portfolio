@@ -231,3 +231,7 @@ Server weaknesses, relevant only if it is ever deployed:
 - Verified: fresh clone of the branch, `npm ci` and `npm run build` pass without committed `node_modules`.
 - `npm audit`: 4 high in production dependencies (includes `vite`), 25 total (9 moderate, 14 high, 2 critical). Not fixed.
 - Pushed `cleanup-and-fixes`. No pull request opened for it, not merged.
+
+### 2026-12-03, session 1 (cleanup pull request)
+- Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
+- `.opencode/` stays untracked.
