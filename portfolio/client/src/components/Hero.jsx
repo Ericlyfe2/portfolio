@@ -105,7 +105,7 @@ export default function Hero() {
   const typed = useTypewriter()
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center overflow-hidden section-pad pt-32 pb-24">
+    <section id="hero" className="relative min-h-screen flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-14 lg:gap-12 overflow-hidden section-pad pt-32 pb-28">
       {/* Static background accents - no animations */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div
@@ -121,7 +121,7 @@ export default function Hero() {
       </div>
 
       <motion.div
-        className="relative z-10 max-w-2xl"
+        className="relative z-10 w-full max-w-2xl"
         variants={container}
         initial="hidden"
         animate="visible"
@@ -193,7 +193,25 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-ink-3 text-[0.72rem] font-mono">
+      <motion.figure
+        className="relative z-10 w-full max-w-[20rem] xl:max-w-[25rem] shrink-0 lg:mr-[2vw]"
+        initial={{ opacity: 0, y: 32 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="absolute -inset-3 rounded-[1.75rem] bg-gradient-to-br from-cyan/30 to-purple/30 blur-2xl" aria-hidden="true" />
+        <div className="relative glass rounded-card p-2 shadow-card">
+          <img
+            src="/profile.webp"
+            alt="Eric Asante in a graduation gown and kente stole."
+            width={682}
+            height={1024}
+            className="w-full aspect-[4/5] object-cover object-[50%_18%] rounded-ctl"
+          />
+        </div>
+      </motion.figure>
+
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 text-ink-3 text-[0.72rem] font-mono">
         <span>scroll</span>
         <div className="w-px h-12 bg-gradient-to-b from-cyan to-transparent" />
       </div>
