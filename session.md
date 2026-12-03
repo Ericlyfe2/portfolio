@@ -136,8 +136,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- The redesign is merged into `main` (pull request 1, merge commit `45f6af3c`).
-- The cleanup described below is on branch `cleanup-and-fixes`, not yet merged into `main`.
+- `origin/main` is at merge commit `409a2b00`: the redesign (pull request 1) and the cleanup (pull request 2) are both merged. The local `main` branch is still at `78bc80ff`.
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -235,3 +234,24 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-03, session 1 (cleanup pull request)
 - Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
 - `.opencode/` stays untracked.
+
+### 2026-12-03, session 1 (Auto-fix on pull request 2)
+- Turned on Auto-fix at Eric's request.
+- Status at that time: 2 checks passing, 1 pending, none failing, mergeable. Not merged.
+- This entry is not committed yet, to avoid restarting the checks.
+
+### Auto-fix event: deployment comments on pull request 2
+- Two bot comments (Vercel and Cloudflare Pages) were deployment notices. No change requested; no code changes, replies or pushes.
+- Cloudflare reported a successful build of commit `a342772`. Preview: https://cleanup-and-fixes.portfolio-hqq.pages.dev (not opened).
+- This entry is not committed yet.
+
+### 2026-12-03, session 1 (merge of pull request 2)
+- Eric asked to merge. All 3 checks passed on `5c7620c2` and it was mergeable.
+- Merged with merge commit `409a2b00`. The branch was not deleted.
+- Verified: `origin/main` tracks no `node_modules` or `.env` files; local `.env` files are still on disk.
+- Before `git checkout main`, run `git fetch origin main:main`, or the old local branch will overwrite the local `.env` files.
+- Production site not checked in a browser. Log entries since the pull request was opened are not committed.
+
+### 2026-12-03, session 1 (commit notes)
+- Request: commit and push `session.md`.
+- Committed it on `cleanup-and-fixes` and pushed. `main` was not changed.
