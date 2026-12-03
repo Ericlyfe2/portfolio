@@ -358,3 +358,7 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-03, session 1 (commit notes after pull request 6)
 - Request: commit and push `session.md`.
 - Committed it on `cleanup-and-fixes` and pushed. `main` was not changed.
+
+### 2026-12-03, session 1 (second notes pull request)
+- Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
+- Committed this entry and pushed first.
