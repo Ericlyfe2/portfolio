@@ -136,7 +136,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `409a2b00`: the redesign (pull request 1) and the cleanup (pull request 2) are both merged. The local `main` branch is still at `78bc80ff`.
+- `origin/main` is at merge commit `409a2b00`: the redesign (pull request 1) and the cleanup (pull request 2) are both merged. The local `main` branch has since been updated to match.
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -255,3 +255,9 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-03, session 1 (commit notes)
 - Request: commit and push `session.md`.
 - Committed it on `cleanup-and-fixes` and pushed. `main` was not changed.
+
+### 2026-12-03, session 1 (notes pull request)
+- Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
+- Found local `main` already updated to `409a2b00` and checked out; both local `.env` files are present, so the earlier `git checkout main` caution no longer applies.
+- Vercel and Cloudflare Pages had reported success for merge `409a2b00`. Live site not opened.
+- Switched back to `cleanup-and-fixes` to commit this entry.
