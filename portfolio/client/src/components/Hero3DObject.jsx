@@ -35,8 +35,8 @@ function CoreObject() {
       <mesh ref={meshRef} scale={1.8}>
         <torusKnotGeometry args={[1, 0.35, 100, 16]} />
         <MeshDistortMaterial
-          color="#00d4ff"
-          emissive="#00d4ff"
+          color="#22d3ee"
+          emissive="#22d3ee"
           emissiveIntensity={0.6}
           roughness={0.1}
           metalness={0.9}
@@ -94,7 +94,7 @@ function ParticleField() {
       </bufferGeometry>
       <pointsMaterial
         size={0.03}
-        color="#00d4ff"
+        color="#22d3ee"
         transparent
         opacity={0.4}
         sizeAttenuation
@@ -114,7 +114,7 @@ export default function Hero3DObject() {
       >
         <ambientLight intensity={0.5} />
         <pointLight position={[5, 5, 5]} intensity={1} />
-        <pointLight position={[-5, -5, -5]} intensity={0.5} color="#7c3aed" />
+        <pointLight position={[-5, -5, -5]} intensity={0.5} color="#a78bfa" />
         <ParticleField />
         <OrbitingRing />
         <CoreObject />

@@ -30,8 +30,8 @@
   position: absolute;
   width: 1rem;
   height: 1rem;
-  border: 3px solid var(--border-color, #00d4ff);
-  filter: drop-shadow(0 0 4px var(--glow-color, rgba(0, 212, 255, 0.6)));
+  border: 3px solid var(--border-color, #22d3ee);
+  filter: drop-shadow(0 0 4px var(--glow-color, rgba(34, 211, 238, 0.6)));
   border-radius: 3px;
 }
 

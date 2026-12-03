@@ -1,14 +1,12 @@
 import { useEffect, useState, useRef } from 'react'
 import { motion } from 'framer-motion'
-import Aurora from './Aurora'
-import Hero3DObject from './Hero3DObject'
-import DecryptedText from './DecryptedText'
+import Icon from './Icon'
 
 const phrases = [
-  'Software Engineering & Cybersecurity Intern @ VRA',
-  'Final-Year BSc Computer Science @ KNUST',
-  'Full-Stack Developer · Python, C#/.NET, Node.js',
-  'Cybersecurity & Network Administration',
+  'Software Engineering & Cybersecurity @ VRA',
+  'Final-year Computer Science @ KNUST',
+  'Full-stack: Python · C#/.NET · Node.js',
+  'Networks, firewalls & threat monitoring',
   'MySQL · MongoDB · Cloud & Web3',
 ]
 
@@ -20,7 +18,7 @@ function useTypewriter() {
 
   useEffect(() => {
     const current = phrases[phraseIdx]
-    const speed = deleting ? 45 : 80
+    const speed = deleting ? 42 : 75
 
     const id = setTimeout(() => {
       if (!deleting) {
@@ -28,16 +26,16 @@ function useTypewriter() {
         if (charIdx + 1 === current.length) {
           setTimeout(() => setDeleting(true), 1800)
         } else {
-          setCharIdx(c => c + 1)
+          setCharIdx((c) => c + 1)
         }
       } else {
         setText(current.slice(0, charIdx - 1))
         if (charIdx - 1 === 0) {
           setDeleting(false)
-          setPhraseIdx(i => (i + 1) % phrases.length)
+          setPhraseIdx((i) => (i + 1) % phrases.length)
           setCharIdx(0)
         } else {
-          setCharIdx(c => c - 1)
+          setCharIdx((c) => c - 1)
         }
       }
     }, speed)
@@ -48,83 +46,41 @@ function useTypewriter() {
   return text
 }
 
-function useCounter(target, started) {
-  const [val, setVal] = useState(0)
-  useEffect(() => {
-    if (!started) return
-    const duration = 1500
-    const step = target / (duration / 16)
-    let current = 0
-    const id = setInterval(() => {
-      current += step
-      if (current >= target) { setVal(target); clearInterval(id) }
-      else setVal(Math.floor(current))
-    }, 16)
-    return () => clearInterval(id)
-  }, [target, started])
-  return val
-}
-
 function StatItem({ target, label, suffix = '' }) {
-  const [started, setStarted] = useState(false)
-  const ref = useRef(null)
-  const val = useCounter(target, started)
-
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStarted(true) }, { threshold: 0.5 })
-    if (ref.current) obs.observe(ref.current)
-    return () => obs.disconnect()
-  }, [])
-
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      <motion.div
-        className="text-3xl font-bold font-mono text-cyan"
-        initial={{ scale: 0 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
-      >
-        {val}{suffix}
-      </motion.div>
-      <div className="text-xs text-slate-400 mt-1">{label}</div>
-    </motion.div>
+    <div className="min-w-[6.5rem]">
+      <div className="font-mono text-step-2 font-semibold text-cyan tabular-nums">
+        {target}{suffix}
+      </div>
+      <div className="text-step--1 text-ink-3 mt-0.5">{label}</div>
+    </div>
   )
 }
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } },
+const container = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }
+const item = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
 }
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
-}
-
-function MagneticButton({ children, className, onClick, href }) {
+function MagneticButton({ children, className, href }) {
   const ref = useRef(null)
-  const [position, setPosition] = useState({ x: 0, y: 0 })
+  const [pos, setPos] = useState({ x: 0, y: 0 })
 
   const handleMouse = (e) => {
     if (!ref.current) return
     const rect = ref.current.getBoundingClientRect()
     const x = e.clientX - rect.left - rect.width / 2
     const y = e.clientY - rect.top - rect.height / 2
-    setPosition({ x: x * 0.2, y: y * 0.2 })
+    setPos({ x: x * 0.18, y: y * 0.18 })
   }
-
-  const handleLeave = () => setPosition({ x: 0, y: 0 })
 
   const handleClick = (e) => {
     e.preventDefault()
-    document.getElementById(href)?.scrollIntoView({ behavior: 'smooth' })
+    const el = document.getElementById(href)
+    if (!el) return
+    const top = el.getBoundingClientRect().top + window.scrollY - 60
+    window.scrollTo({ top, behavior: 'smooth' })
   }
 
   return (
@@ -133,12 +89,12 @@ function MagneticButton({ children, className, onClick, href }) {
       href={`#${href}`}
       onClick={handleClick}
       className={className}
-      animate={{ x: position.x, y: position.y }}
-      transition={{ type: 'spring', stiffness: 150, damping: 8, mass: 0.1 }}
+      animate={{ x: pos.x, y: pos.y }}
+      transition={{ type: 'spring', stiffness: 180, damping: 14, mass: 0.1 }}
       onMouseMove={handleMouse}
-      onMouseLeave={handleLeave}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+      onMouseLeave={() => setPos({ x: 0, y: 0 })}
+      whileHover={{ scale: 1.04 }}
+      whileTap={{ scale: 0.96 }}
     >
       {children}
     </motion.a>
@@ -149,113 +105,98 @@ export default function Hero() {
   const typed = useTypewriter()
 
   return (
-    <section id="hero" className="relative z-10 min-h-screen flex items-center px-[10%] overflow-hidden">
-      <div className="absolute inset-0 opacity-40">
-        <Aurora
-          colorStops={['#00d4ff', '#7c3aed', '#050810']}
-          amplitude={0.8}
-          blend={0.3}
-          speed={0.5}
+    <section id="hero" className="relative min-h-screen flex items-center overflow-hidden section-pad pt-32 pb-24">
+      {/* Static background accents - no animations */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div
+          className="absolute -top-40 -left-40 w-[70vw] h-[70vw] max-w-[820px] max-h-[820px] rounded-full blur-[110px] opacity-50"
+          style={{ background: 'radial-gradient(circle, rgba(34,211,238,0.16), transparent 62%)' }}
         />
+        <div
+          className="absolute -bottom-52 -right-32 w-[62vw] h-[62vw] max-w-[760px] max-h-[760px] rounded-full blur-[120px] opacity-40"
+          style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.18), transparent 62%)' }}
+        />
+        <div className="absolute inset-0 grid-bg opacity-30"
+          style={{ maskImage: 'radial-gradient(80% 60% at 50% 0%, #000, transparent 75%)' }} />
       </div>
-      <Hero3DObject />
 
       <motion.div
-        className="max-w-2xl"
-        variants={containerVariants}
+        className="relative z-10 max-w-2xl"
+        variants={container}
         initial="hidden"
         animate="visible"
       >
         <motion.div
-          variants={itemVariants}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[rgba(0,212,255,0.2)]
-            bg-[rgba(0,212,255,0.06)] text-cyan text-sm mb-7"
+          variants={item}
+          className="inline-flex items-center gap-2 h-9 pl-3 pr-4 rounded-pill border border-cyan/25
+            bg-cyan/5 text-cyan text-[0.82rem] font-mono mb-7"
         >
-          <motion.span
-            className="w-2 h-2 rounded-full bg-neon"
-            animate={{ opacity: [1, 0.3, 1], scale: [1, 0.8, 1] }}
-            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-          />
+          <span className="w-2 h-2 rounded-full bg-neon" />
           Accra, Ghana · Open to opportunities
         </motion.div>
 
-        <motion.h1
-          variants={itemVariants}
-          className="text-5xl md:text-7xl font-bold leading-tight mb-4"
-        >
-          Hi, I&apos;m{' '}
-          <DecryptedText
-            text="Eric Asante"
-            animateOn="hover"
-            sequential
-            revealDirection="start"
-            speed={35}
-            maxIterations={8}
-            useOriginalCharsOnly
-            className="gradient-text"
-            encryptedClassName="text-slate-500"
-          />
+        <motion.h1 variants={item} className="text-step-5 md:text-step-6 font-bold leading-[1.05] mb-5">
+          Hi, I&apos;m <span className="gradient-text">Eric Asante</span>
         </motion.h1>
 
         <motion.div
-          variants={itemVariants}
-          className="font-mono text-cyan text-base md:text-lg mb-6 min-h-[1.75rem]"
+          variants={item}
+          className="font-mono text-cyan text-[0.95rem] md:text-step-0 mb-6 min-h-[1.75rem]"
         >
           {typed}
-          <motion.span
-            className="inline-block w-0.5 h-5 bg-cyan ml-0.5 align-middle"
-            animate={{ opacity: [1, 0] }}
-            transition={{ duration: 1, repeat: Infinity, repeatDelay: 0.5, ease: 'stepEnd' }}
-          />
+          <span className="inline-block w-[3px] h-[1.05em] bg-cyan ml-1 align-middle" />
         </motion.div>
 
-        <motion.p
-          variants={itemVariants}
-          className="text-slate-400 leading-relaxed max-w-xl mb-9 text-base md:text-lg"
-        >
-          Software engineering &amp; cybersecurity intern at the Volta River Authority (DTI Office), building and
-          securing applications inside a national critical-infrastructure environment. Full-stack developer in
-          Python, C#/.NET, Node.js, MySQL &amp; MongoDB — final-year BSc Computer Science candidate at KNUST (2026)
-          and elected leader representing 500+ students.
+        <motion.p variants={item} className="text-ink-2 leading-relaxed max-w-xl mb-9 text-step-0">
+          Security-minded full-stack developer. I build and harden applications — from React
+          front-ends to Python and .NET services — inside critical environments like Ghana&apos;s
+          national power grid.
         </motion.p>
 
-        <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
+        <motion.div variants={item} className="flex flex-wrap gap-3">
           <MagneticButton
             href="experience"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold
-              bg-gradient-to-r from-cyan-dk to-purple text-white cursor-pointer"
+            className="inline-flex items-center gap-2 h-12 px-6 rounded-ctl font-semibold
+              text-bg-base bg-gradient-to-r from-cyan to-cyan-dk hover:shadow-glow-sm
+              transition-shadow duration-fast"
           >
-            <i className="fas fa-briefcase text-sm" /> View Experience
+            <Icon name="fa-briefcase" size={17} /> View Experience
           </MagneticButton>
           <MagneticButton
             href="contact"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold
-              border border-[rgba(0,212,255,0.25)] text-cyan cursor-pointer"
+            className="inline-flex items-center gap-2 h-12 px-6 rounded-ctl font-semibold
+              border border-cyan/30 text-cyan hover:bg-cyan/10 transition-colors duration-fast"
           >
-            <i className="fas fa-paper-plane text-sm" /> Get in Touch
+            <Icon name="fa-paper-plane" size={17} /> Get in Touch
           </MagneticButton>
+          <motion.a
+            href="https://wa.me/233278245061"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 h-12 px-6 rounded-ctl font-semibold
+              border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366]/10 transition-colors duration-fast"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+          >
+            <Icon name="fa-whatsapp" size={17} /> WhatsApp
+          </motion.a>
         </motion.div>
 
         <motion.div
-          variants={itemVariants}
-          className="flex flex-wrap gap-10 mt-14 pt-10 border-t border-[rgba(0,212,255,0.1)]"
+          variants={item}
+          className="flex flex-wrap gap-x-10 gap-y-6 mt-14 pt-8 border-t border-line"
         >
-          <StatItem target={3} label="Top skills" />
-          <StatItem target={2} label="Internships completed" />
-          <StatItem target={3} label="Languages" />
-          <StatItem target={3} label="Featured projects" />
+          <StatItem target={2} label="Internships" />
+          <StatItem target={3} label="Featured builds" />
+          <StatItem target={3} label="Languages spoken" />
+          <StatItem target={500} suffix="+" label="Students represented" />
         </motion.div>
       </motion.div>
 
-      <motion.div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500 text-xs"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 0.7 }}
-      >
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-ink-3 text-[0.72rem] font-mono">
         <span>scroll</span>
-        <div className="w-px h-12 bg-gradient-to-b from-cyan to-transparent animate-scroll-line" />
-      </motion.div>
+        <div className="w-px h-12 bg-gradient-to-b from-cyan to-transparent" />
+      </div>
     </section>
   )
 }
