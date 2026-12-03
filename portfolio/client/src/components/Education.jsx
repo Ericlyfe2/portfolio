@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import Icon from './Icon'
 
 const entries = [
   {
@@ -7,82 +8,59 @@ const entries = [
     institution: 'Kwame Nkrumah University of Science and Technology',
     location: 'Kumasi, Ghana',
     period: 'Sep 2022 – Sep 2026',
-    status: '● In Progress',
+    status: 'In Progress',
     tags: ['Computer Science', 'BSc', 'KNUST'],
   },
 ]
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 50, scale: 0.95 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: 'easeOut' } },
-}
+const card = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } } }
 
-function EducationCard({ entry, delay }) {
+function EducationCard({ entry }) {
   return (
     <motion.div
-      variants={cardVariants}
+      variants={card}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      transition={{ delay }}
-      className="glass rounded-2xl p-8 md:p-10 flex flex-col md:flex-row gap-8 items-start md:items-center
-        hover:border-cyan/40 transition-all duration-500 hover:shadow-card"
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      className="glass rounded-card p-8 md:p-10 flex flex-col md:flex-row gap-8 items-start md:items-center
+        hover:shadow-glow transition-all duration-200"
+      whileHover={{ y: -4 }}
     >
       <motion.div
-        className="w-20 h-20 shrink-0 rounded-2xl flex items-center justify-center text-4xl
-          bg-gradient-to-br from-cyan/15 to-purple/15 border border-[rgba(0,212,255,0.15)]"
-        whileHover={{ rotate: [0, -10, 10, -5, 0], transition: { duration: 0.5 } }}
+        className="w-20 h-20 shrink-0 rounded-card grid place-items-center text-4xl
+          bg-gradient-to-br from-cyan/15 to-purple/15 border border-cyan/15"
+        whileHover={{ rotate: [0, -8, 8, -4, 0], transition: { duration: 0.5 } }}
       >
         {entry.emoji}
       </motion.div>
 
       <div className="flex-1">
-        <h3 className="text-xl font-semibold mb-1">{entry.title}</h3>
+        <h3 className="text-step-2 font-semibold mb-2">{entry.title}</h3>
 
-        <div className="flex items-center gap-1.5 text-cyan text-sm mb-1">
-          <i className="fas fa-university text-xs" />
-          {entry.institution}
+        <div className="flex items-center gap-2 text-cyan text-[0.9rem] mb-1">
+          <Icon name="fa-university" size={15} /> {entry.institution}
+        </div>
+        <div className="flex items-center gap-2 text-ink-2 text-[0.9rem] mb-2">
+          <Icon name="fa-map-marker-alt" size={15} className="text-cyan" /> {entry.location}
         </div>
 
-        <div className="flex items-center gap-1.5 text-slate-400 text-sm mb-2">
-          <i className="fas fa-map-marker-alt text-xs text-cyan" />
-          {entry.location}
-        </div>
-
-        <div className="font-mono text-xs text-slate-400 flex flex-wrap items-center gap-3 mb-4">
-          <motion.span
-            className="flex items-center gap-1.5"
-            whileHover={{ scale: 1.05 }}
-          >
-            <i className="fas fa-calendar text-cyan" />
-            {entry.period}
-          </motion.span>
+        <div className="font-mono text-[0.78rem] text-ink-3 flex flex-wrap items-center gap-4 mb-4">
+          <span className="flex items-center gap-2">
+            <Icon name="fa-calendar" size={14} className="text-cyan" /> {entry.period}
+          </span>
           {entry.status && (
-            <motion.span
-              className="text-neon font-medium"
-              animate={{ opacity: [1, 0.5, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              {entry.status}
+            <motion.span className="flex items-center gap-1.5 text-neon font-medium" animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 2, repeat: Infinity }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-neon" /> {entry.status}
             </motion.span>
           )}
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {entry.tags.map((t, i) => (
-            <motion.span
-              key={t}
-              className="px-2 py-0.5 rounded text-xs font-mono text-slate-400
-                bg-white/[0.03] border border-white/[0.07] cursor-default"
-              initial={{ opacity: 0, scale: 0 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 + i * 0.1, type: 'spring', stiffness: 200 }}
-              whileHover={{ scale: 1.1, backgroundColor: 'rgba(0,212,255,0.08)' }}
-            >
+          {entry.tags.map((t) => (
+            <span key={t} className="px-2 py-0.5 rounded text-[0.75rem] font-mono text-ink-3
+              bg-ink/[0.03] border border-ink/[0.07] cursor-default transition-colors duration-fast hover:border-cyan/30">
               {t}
-            </motion.span>
+            </span>
           ))}
         </div>
       </div>
@@ -92,24 +70,18 @@ function EducationCard({ entry, delay }) {
 
 export default function Education() {
   return (
-    <section id="education" className="relative z-10 section-padding bg-bg-base">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="mb-14"
-      >
-        <p className="font-mono text-xs text-cyan uppercase tracking-[3px] mb-3">// academic background</p>
-        <h2 className="text-4xl font-bold mb-4"><span className="gradient-text">Education</span></h2>
-        <p className="text-slate-400 max-w-lg leading-relaxed">
+    <section id="education" className="relative section-pad bg-bg-base">
+      <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-12">
+        <p className="eyebrow mb-3">// academic background</p>
+        <h2 className="text-step-3 md:text-step-4 font-bold mb-4"><span className="gradient-text">Education</span></h2>
+        <p className="text-ink-2 max-w-lg leading-relaxed">
           Undergraduate degree in Computer Science at KNUST.
         </p>
       </motion.div>
 
       <div className="max-w-2xl flex flex-col gap-6">
-        {entries.map((entry, i) => (
-          <EducationCard key={entry.institution} entry={entry} delay={i * 100} />
+        {entries.map((entry) => (
+          <EducationCard key={entry.institution} entry={entry} />
         ))}
       </div>
     </section>

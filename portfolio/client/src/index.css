@@ -2,58 +2,181 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---- THEME VARIABLES ----------------------------------------------
+   Dark is the default (:root). Light is applied by adding the
+   `.light` class to <html>. Values are RGB channels so Tailwind
+   opacity modifiers (bg-cyan/10) keep working.                        */
+:root {
+  color-scheme: dark;
+  --bg-base: 5 7 13;      /* #05070d */
+  --bg-2: 10 14 24;       /* #0a0e18 */
+  --bg-3: 14 20 36;       /* #0e1424 */
+  --ink: 230 237 246;     /* #e6edf6 */
+  --ink-2: 148 163 184;   /* #94a3b8 */
+  --ink-3: 100 116 139;   /* #64748b */
+  --cyan: 34 211 238;     /* #22d3ee */
+  --cyan-dk: 8 145 178;   /* #0891b2 */
+  --purple: 124 58 237;   /* #7c3aed */
+  --purple-lt: 167 139 250;/* #a78bfa */
+  --neon: 52 211 153;     /* #34d399 */
+  --border-glow: rgba(34, 211, 238, 0.16);
+  --line: rgba(148, 163, 184, 0.12);
+  --grid-line: rgba(34, 211, 238, 0.07);
+  --glow-1: 34 211 238;   /* accent glow A */
+  --glow-2: 124 58 237;   /* accent glow B */
+  --glass-bg: 14 20 36;
+  --glass-alpha: 0.62;
+  --tag-bg: 255 255 255;  /* chip fill base */
+  --tag-alpha: 0.03;
+  --sel-bg: 34 211 238;
+}
+
+.light {
+  color-scheme: light;
+  --bg-base: 248 250 252;  /* #f8fafc */
+  --bg-2: 241 245 249;     /* #f1f5f9 */
+  --bg-3: 226 232 240;     /* #e2e8f0 */
+  --ink: 15 23 42;         /* #0f172a */
+  --ink-2: 51 65 85;       /* #334155 */
+  --ink-3: 100 116 139;    /* #64748b */
+  --cyan: 8 145 178;       /* #0891b2 — deeper for contrast */
+  --cyan-dk: 14 116 144;   /* #0e7490 */
+  --purple: 124 58 237;    /* #7c3aed */
+  --purple-lt: 109 40 217; /* #6d28d9 */
+  --neon: 5 150 105;       /* #059669 */
+  --border-glow: rgba(8, 145, 178, 0.2);
+  --line: rgba(15, 23, 42, 0.1);
+  --grid-line: rgba(8, 145, 178, 0.1);
+  --glow-1: 8 145 178;
+  --glow-2: 124 58 237;
+  --glass-bg: 255 255 255;
+  --glass-alpha: 0.7;
+  --tag-bg: 15 23 42;
+  --tag-alpha: 0.04;
+  --sel-bg: 8 145 178;
+}
+
+/* ---- MASSIVE THEME TRANSITION (View Transitions API) ---------------
+   The new theme is revealed by a circular wipe expanding from the
+   toggle button's click point. Old frame stays put underneath.       */
+@supports (view-transition-name: none) {
+  html.theme-anim::view-transition-old(root),
+  html.theme-anim::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html.theme-anim::view-transition-old(root) { z-index: 1; }
+  html.theme-anim::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-wipe 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+}
+
+@keyframes theme-wipe {
+  from { clip-path: circle(0% at var(--theme-x, 50%) var(--theme-y, 20%)); }
+  to   { clip-path: circle(150% at var(--theme-x, 50%) var(--theme-y, 20%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none !important; }
+}
+
 @layer base {
-  * { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
+
   body {
-    background-color: #050810;
-    color: #e2e8f0;
-    font-family: 'Space Grotesk', sans-serif;
+    background-color: rgb(var(--bg-base));
+    color: rgb(var(--ink));
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: rgb(var(--sel-bg) / 0.28); color: rgb(var(--ink)); }
+
+  /* Visible, never-suppressed focus ring */
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 
   /* Scrollbar */
-  ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: #050810; }
-  ::-webkit-scrollbar-thumb { background: #0099cc; border-radius: 4px; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--bg-base)); }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--ink-3) / 0.4); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--cyan-dk)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 @layer utilities {
+  /* Section rhythm — one value, responsive */
+  .section-pad {
+    padding: theme('spacing.section') theme('spacing.gutter');
+  }
+  /* Deprecated alias kept for safety */
+  .section-padding { padding: theme('spacing.section') theme('spacing.gutter'); }
+
   .gradient-text {
-    background: linear-gradient(135deg, #00d4ff, #a855f7);
+    background: linear-gradient(120deg, rgb(var(--cyan)) 0%, rgb(var(--purple-lt)) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
+  /* Raised surface — the one card treatment */
   .glass {
-    background: rgba(15, 21, 40, 0.7);
+    background: rgb(var(--glass-bg) / var(--glass-alpha));
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(0, 212, 255, 0.15);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--line);
   }
 
-  .gradient-border {
-    position: relative;
+  /* Faint blueprint grid, fades out downward */
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
+
+  /* Eyebrow / section label */
+  .eyebrow {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgb(var(--cyan));
+  }
+
+  /* Soft radial glow used behind section content */
+  .radial-glow {
+    background:
+      radial-gradient(60% 55% at 15% 0%, rgb(var(--glow-1) / 0.10), transparent 70%),
+      radial-gradient(50% 50% at 90% 100%, rgb(var(--glow-2) / 0.12), transparent 70%);
+  }
+
+  .gradient-border { position: relative; }
   .gradient-border::before {
     content: '';
     position: absolute;
     inset: -1px;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, #00d4ff, #7c3aed);
+    background: linear-gradient(135deg, #22d3ee, #7c3aed);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
-  }
-
-  .text-cyan { color: #00d4ff; }
-  .text-neon { color: #00ff88; }
-  .bg-cyan { background-color: #00d4ff; }
-
-  .section-padding { padding: 100px 10%; }
-
-  @media (max-width: 768px) {
-    .section-padding { padding: 70px 6%; }
   }
 }

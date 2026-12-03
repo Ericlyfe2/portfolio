@@ -1,0 +1,205 @@
+# Session notes: Eric Asante portfolio
+
+This file records what is understood about the project and everything done to it.
+Newest log entries go at the bottom of [Activity log](#activity-log).
+
+Do not put passwords, keys or other secret values in this file.
+
+---
+
+## 1. Urgent: email credentials are public
+
+- `portfolio/client/.env` and `portfolio/server/.env` are committed to git and present on `origin/main`.
+- The GitHub repository `Ericlyfe2/portfolio` is **public**.
+- Both files contain `SMTP_USER` and `SMTP_PASS`. The values were not printed or copied. Their shape (a 16-character password, not a placeholder) suggests a real Gmail app password. It was not tested.
+
+**Consequence:** if the password is real, anyone can read it and send mail as that account.
+
+**Fix, in order:**
+1. Revoke the app password in the Google account and create a new one if still needed. This is the step that actually closes the hole.
+2. Add a `.gitignore` and stop tracking both `.env` files.
+3. Optionally purge them from git history (rewrites history and needs a force push). This does not replace step 1.
+
+Status: **partly done, still exposed.** Step 2 is committed on branch `redesign-and-env-cleanup` (not pushed). The files are still public on GitHub and in history. Step 1 (revoke the password) is not confirmed.
+
+After the removal is committed, pulling it into another clone will delete that clone's `.env` files, so keep a copy there.
+
+---
+
+## 2. What the project is
+
+A one-page personal portfolio for Eric Asante (Software Engineering & Cybersecurity, KNUST, Accra).
+
+- Repository: `https://github.com/Ericlyfe2/portfolio` (branch `main`)
+- Live URL listed on GitHub: `https://portfolio-ten-jade-55.vercel.app`
+- Two apps: a React front end and a small Express server.
+
+### Folder layout
+
+```
+portfolio/                    repo root
+├── session.md                this file
+├── CLAUDE.md                 tells future sessions to keep this file updated
+├── .opencode/skills/         project notes for the OpenCode tool (untracked)
+├── .playwright-mcp/          browser test logs (untracked)
+├── ui-audit/                 3 screenshots from a UI check (untracked)
+└── portfolio/
+    ├── package.json          root scripts
+    ├── client/               Vite + React site
+    │   ├── index.html
+    │   ├── src/
+    │   │   ├── main.jsx, App.jsx, index.css
+    │   │   ├── components/
+    │   │   ├── context/ThemeContext.jsx
+    │   │   └── hooks/
+    │   ├── public/           favicon.svg and 3 .webp images
+    │   ├── dist/             build output (committed to git)
+    │   └── vite / tailwind / postcss / vercel / shadcn config
+    └── server/index.js       Express contact API
+```
+
+### Commands (run inside `portfolio/`)
+
+| Command | Does |
+|---|---|
+| `npm run install:all` | installs client and server dependencies |
+| `npm run dev` | client on 5173 and server on 4000 together |
+| `npm run client` / `npm run server` | one of the two |
+| `npm run build` | builds the client into `client/dist` |
+
+---
+
+## 3. How the front end works
+
+### Tech
+
+React 18 (JSX, no TypeScript), Vite 8, Tailwind CSS 3, framer-motion, `motion` (used by TrueFocus), lucide-react icons.
+
+### Startup flow
+
+`index.html` → `main.jsx` (StrictMode) → `App.jsx`, which wraps everything in `ThemeProvider` and renders:
+
+`ParticleCanvas` (background) → `Navbar` → `Hero` → `About` → `Skills` → `Experience` → `Education` → `EventGallery` → `Activities` → `Contact` → `Footer`
+
+There is no router. Navigation is smooth scrolling to section ids.
+
+### Active components
+
+| Component | Section id | What it shows |
+|---|---|---|
+| `Navbar` | | Fixed header, highlights the current section, mobile menu, theme toggle |
+| `Hero` | `hero` | Name, typewriter line (5 phrases), buttons (Experience, Contact, WhatsApp), 4 stats |
+| `About` | `about` | `ProfileCard` with photo, summary, skill chips |
+| `Skills` | `skills` | Animated `TrueFocus` heading, top skills, 4 skill cards, languages (English, French, Twi) |
+| `Experience` | `experience` | Timeline: KNUST Academic Board head, VRA intern, GRA intern |
+| `Education` | `education` | BSc Computer Science, KNUST, Sep 2022 to Sep 2026 |
+| `EventGallery` | `gallery` | 2 photos (community event, DevFest Accra) |
+| `Activities` | `activities` | 8 cards: certifications, award, GlobalBridge, Noventra Technologies, Crescendo, leadership roles |
+| `Contact` | `contact` | Phone, WhatsApp, email, LinkedIn, GitHub, and a message form |
+| `Footer` | | Logo, copyright, social links |
+| `ParticleCanvas` | | 2D canvas of drifting linked dots that react to the mouse |
+
+Helpers: `Icon` (maps old Font Awesome names to lucide icons; unknown names render nothing), `ThemeToggle`, `ProfileCard` (tilt and glow turned off in `About`), `TrueFocus`.
+
+**Content is hard-coded** in arrays at the top of each section file. To change text, edit the matching component. A new icon name must also be added to `Icon.jsx`.
+
+### Theme and styling
+
+- Dark is the default. Light mode adds the `.light` class on `<html>`.
+- The choice is saved in `localStorage` under `theme`.
+- Switching uses the View Transitions API (circular wipe), skipped for reduced motion or unsupported browsers.
+- Colours are CSS variables (RGB channels) in `index.css`, exposed as Tailwind colours in `tailwind.config.js`.
+- Fonts: Space Grotesk and JetBrains Mono from Google Fonts.
+- Shared classes: `section-pad`, `glass`, `gradient-text`, `grid-bg`, `eyebrow`, `radial-glow`.
+
+### Unused code
+
+24 component files are not reached from `App.jsx`: Aurora, BlurText, ClickSpark, CountUp, DecryptedText, Dock, DotField, ElectricBorder, Galaxy, GradientText, GridDistortion, Hero3DObject, Hyperspeed, LiquidChrome, Magnet, Particles, Scene3D, ScrollReveal, ShinyText, SpotlightCard, SplitText, TextType, TiltedCard, Waves. Most are React Bits effects.
+
+Also unused: `HyperSpeedPresets.js` (belongs to Hyperspeed), `hooks/useMediaQuery.js`, `hooks/useScrollReveal.js`, and the `axios` and `react-scroll` packages.
+
+`Hyperspeed.jsx` needs `postprocessing` and `SplitText.jsx` needs `@gsap/react`. Neither is installed, so importing those components would break the build.
+
+---
+
+## 4. How the contact form and server work
+
+**The live form does not use the server.** `Contact.jsx` posts directly to `https://api.staticforms.dev/submit` with an access key in a hidden field (visible to anyone by design of this kind of form) and redirects back to the Vercel URL `#contact`.
+
+`server/index.js` (Express, port 4000):
+- `GET /api/health` returns `{ ok: true }`.
+- `POST /api/contact` requires `name`, `email`, `message`. Sends mail with nodemailer if SMTP variables are set, otherwise logs to the console.
+- Vite proxies `/api` to it in development, but no front-end code calls it.
+
+Server weaknesses, relevant only if it is ever deployed:
+- User input is inserted into the email HTML without escaping.
+- No rate limiting.
+- CORS is fixed to `http://localhost:5173`.
+- `.env` defines `CLIENT_ORIGIN`, `CONTACT_TO`, `SMTP_PORT`, `SMTP_SECURE`, which the code ignores.
+
+---
+
+## 5. Current state of the repository (2026-12-03)
+
+- Local `main` matches `origin/main` (last commit `78bc80ff`).
+- **A large redesign is committed only locally**, on branch `redesign-and-env-cleanup`: source and asset changes, plus new files (`Icon.jsx`, `ThemeToggle.jsx`, `context/`, `useMediaQuery.js`, `.webp` images, `favicon.svg`). It adds light mode, new design tokens, lucide icons and WebP images in place of PNG.
+- `node_modules` is committed: 23,337 of 23,411 tracked files (counted before the `.env` removal). This is why `git status` is very noisy. The root `.gitignore` ignores new files there but does not untrack existing ones.
+- `client/dist` is also committed.
+- Production build: **passes** (Vite 8.0.3, Node 24.19.0). JS 438 kB (142 kB gzip), CSS 38 kB.
+- No tests, linter or README.
+
+---
+
+## 6. Issues noticed (none fixed yet)
+
+| Priority | Issue |
+|---|---|
+| Critical | SMTP credentials public (section 1) |
+| High | Redesign is committed locally but not pushed |
+| High | `node_modules` and `dist` still tracked |
+| Medium | Dates may be outdated for December 2026: education "Sep 2022 – Sep 2026, In Progress", "Final-year", "2025 / 2026 Current", VRA "Present". Needs Eric to confirm |
+| Medium | Light mode, from reading the code: gallery captions use dark text over a dark overlay, and the GitHub contact icon is white on a light background |
+| Low | `About` passes no `iconUrl` or `grainUrl` to `ProfileCard`, so placeholder strings end up in CSS |
+| Low | Saved light theme is applied after React loads, so a dark flash is likely |
+| Low | Unused components and packages (section 3) |
+| Low | Server weaknesses (section 4) |
+| Note | `.opencode/skills/portfolio/SKILL.md` is partly outdated (mentions shadcn/ui components, axios use, `useScrollReveal`, 3D in `Hero`) |
+| Note | The Contact section lists different numbers for Phone and WhatsApp. Confirm this is intended |
+
+---
+
+## 7. What was and was not checked
+
+- Read: all config files, the server, entry files, context, hooks, all active section components, `index.css`.
+- Partly read: `ProfileCard.jsx`, `TrueFocus`.
+- Skimmed only (openings and imports): the unused effect components.
+- Not read: `ProfileCard.css`, other component CSS, lock files, `node_modules`, built files in `dist`.
+- Not checked: the site running in a browser, the live Vercel deployment, form delivery, external links.
+
+---
+
+## Activity log
+
+### 2026-12-03, session 1
+- Request: read and understand the project, create `session.md`, and record all work in it.
+- Explored the repository, git status and history, and read the files listed in section 7.
+- Ran `git fetch origin` and confirmed repository visibility with `gh repo view`.
+- Checked the `.env` files by variable name and value shape only.
+- Test build written to a temporary folder outside the repository, so `client/dist` was not touched.
+- Viewed one old screenshot, `ui-audit/desktop-final.png`.
+- Created `session.md` (this file) and `CLAUDE.md`.
+- No existing project files changed. Nothing committed or pushed.
+
+### 2026-12-03, session 1 (continued)
+- Approved: add `.gitignore` and stop tracking the `.env` files.
+- Created root `.gitignore` (`.env`, `.env.*` except `.env.example`, `node_modules/`).
+- Ran `git rm --cached` on `portfolio/client/.env` and `portfolio/server/.env`.
+- Verified: both files still on disk, now ignored; removal is staged; `.env.example` still tracked.
+- Nothing committed or pushed.
+
+### 2026-12-03, session 1 (commit)
+- Request: commit the working tree changes.
+- Created branch `redesign-and-env-cleanup` from `main` and committed the redesign (`client` source, `public`, `dist`), the `.env` removal, `.gitignore`, `CLAUDE.md` and `session.md`.
+- Left out: tracked `node_modules` changes, `.opencode/`, `.playwright-mcp/`, `ui-audit/`.
+- Not pushed, not merged into `main`.
+- Before pushing: this file describes the exposed credentials and the repo is public, so revoke the password first.

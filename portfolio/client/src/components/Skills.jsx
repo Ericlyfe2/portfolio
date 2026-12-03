@@ -1,99 +1,85 @@
 import { motion } from 'framer-motion'
 import TrueFocus from './TrueFocus'
+import Icon from './Icon'
 
 const topSkills = ['Bash', 'Internet Security', 'Cybersecurity']
 
 const skills = [
   {
     icon: 'fa-shield-halved',
-    color: 'cyan',
+    tone: 'cyan',
     title: 'Cybersecurity & Network Administration',
     desc: 'Threat monitoring, security protocols, incident support, and reliable network operations.',
     tags: ['Cybersecurity', 'Internet Security', 'Bash', 'Firewalls', 'Routers & switches'],
   },
   {
     icon: 'fa-chart-bar',
-    color: 'purple',
+    tone: 'purple',
     title: 'Data Analysis & Databases',
     desc: 'Working with data integrity, diagnostics, and practical analytics in IT environments.',
-    tags: ['Data Analysis', 'SQL', 'MySQL', 'MongoDB', 'Database troubleshooting'],
+    tags: ['Data Analysis', 'SQL', 'MySQL', 'MongoDB', 'Troubleshooting'],
   },
   {
     icon: 'fa-code',
-    color: 'neon',
+    tone: 'neon',
     title: 'Web & Development',
     desc: 'Full-stack web development and application building with Python, C#, JavaScript, and modern tooling.',
     tags: ['Python', 'C#', 'JavaScript', 'HTML', 'CSS', 'Web development'],
   },
   {
     icon: 'fa-layer-group',
-    color: 'orange',
+    tone: 'orange',
     title: 'Frameworks & Platforms',
     desc: 'Building on modern frameworks and platforms, with working knowledge of cloud computing and Web3 fundamentals.',
-    tags: ['.NET', 'Node.js', 'Firebase', 'Web3 / Blockchain', 'Cloud computing'],
+    tags: ['.NET', 'Node.js', 'Firebase', 'Web3 / Blockchain', 'Cloud'],
   },
 ]
 
 const languages = ['English', 'French', 'Twi']
 
-const colorMap = {
-  cyan:   { icon: 'bg-cyan/10 text-cyan',      top: 'from-cyan to-cyan-dk',      hex: '#00d4ff' },
-  purple: { icon: 'bg-purple/15 text-purple-lt', top: 'from-purple-lt to-purple', hex: '#7c3aed' },
-  neon:   { icon: 'bg-neon/10 text-neon',       top: 'from-neon to-emerald-600', hex: '#00ff88' },
-  orange: { icon: 'bg-orange-500/10 text-orange-400', top: 'from-orange-400 to-orange-600', hex: '#fb923c' },
+const tone = {
+  cyan:   { box: 'bg-cyan/10 text-cyan',    bar: 'from-cyan to-cyan-dk' },
+  purple: { box: 'bg-purple-lt/10 text-purple-lt', bar: 'from-purple-lt to-purple' },
+  neon:   { box: 'bg-neon/10 text-neon',    bar: 'from-neon to-emerald-600' },
+  orange: { box: 'bg-orange-400/10 text-orange-400', bar: 'from-orange-400 to-orange-600' },
 }
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 50, scale: 0.95 },
-  visible: i => ({
-    opacity: 1, y: 0, scale: 1,
-    transition: { delay: i * 0.12, duration: 0.5, ease: 'easeOut' },
+const card = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i) => ({
+    opacity: 1, y: 0,
+    transition: { delay: i * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] },
   }),
 }
 
-const sectionVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-}
+const section = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }
 
 function SkillCard({ skill, index }) {
-  const c = colorMap[skill.color]
-
+  const t = tone[skill.tone]
   return (
     <motion.div
       custom={index}
-      variants={cardVariants}
+      variants={card}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-50px' }}
-      className="relative group glass rounded-2xl p-7 overflow-hidden
-        transition-all duration-500 hover:-translate-y-2 hover:border-cyan/40 hover:shadow-card"
-      whileHover={{ y: -8, transition: { duration: 0.2 } }}
+      viewport={{ once: true, margin: '-40px' }}
+      className="group relative glass rounded-card p-7 overflow-hidden
+        hover:shadow-glow hover:-translate-y-1 transition-all duration-200"
     >
-      <motion.div
-        className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${c.top}`}
-        initial={{ scaleX: 0 }}
-        whileHover={{ scaleX: 1 }}
-        transition={{ duration: 0.4 }}
-        style={{ transformOrigin: 'left' }}
+      <span
+        className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${t.bar}
+          scale-x-0 group-hover:scale-x-100 origin-left transition-transform ease-out`}
       />
-
-      <motion.div
-        className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl mb-4 ${c.icon}`}
-        whileHover={{ rotate: 360, scale: 1.1 }}
-        transition={{ duration: 0.6 }}
-      >
-        <i className={`fas ${skill.icon}`} />
-      </motion.div>
-
-      <h4 className="text-base font-semibold mb-2">{skill.title}</h4>
-      <p className="text-slate-400 text-sm leading-relaxed mb-4">{skill.desc}</p>
-
+      <div className={`w-11 h-11 rounded-ctl grid place-items-center mb-4 ${t.box}`}>
+        <Icon name={skill.icon} size={20} />
+      </div>
+      <h4 className="text-step-1 font-semibold mb-2">{skill.title}</h4>
+      <p className="text-ink-2 text-[0.92rem] leading-relaxed mb-4">{skill.desc}</p>
       <div className="flex flex-wrap gap-1.5">
-        {skill.tags.map(t => (
-          <span key={t} className="px-2 py-0.5 rounded text-xs font-mono text-slate-400
-            bg-white/[0.03] border border-white/[0.07]">
-            {t}
+        {skill.tags.map((t2) => (
+          <span key={t2} className="px-2 py-0.5 rounded text-[0.75rem] font-mono text-ink-3
+            bg-ink/[0.03] border border-ink/[0.07]">
+            {t2}
           </span>
         ))}
       </div>
@@ -103,51 +89,38 @@ function SkillCard({ skill, index }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative z-10 section-padding bg-bg-base">
-      <motion.div
-        variants={sectionVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="mb-14"
-      >
-        <p className="font-mono text-xs text-cyan uppercase tracking-[3px] mb-3">// expertise</p>
-        <h2 className="text-4xl font-bold mb-4">
+    <section id="skills" className="relative section-pad bg-bg-base">
+      <motion.div variants={section} initial="hidden" whileInView="visible" viewport={{ once: true }} className="mb-12">
+        <p className="eyebrow mb-3">// expertise</p>
+        <h2 className="text-step-3 md:text-step-4 font-bold mb-4">
           <TrueFocus
             sentence="Technical Skills"
             manualMode={false}
             blurAmount={4}
-            borderColor="#00d4ff"
-            glowColor="rgba(0, 212, 255, 0.6)"
+            borderColor="#22d3ee"
+            glowColor="rgba(34, 211, 238, 0.5)"
             animationDuration={0.6}
             pauseBetweenAnimations={1.2}
           />
         </h2>
-        <p className="text-slate-400 max-w-lg leading-relaxed">
-          Cybersecurity, networking, data, development, and Web3 — aligned with my experience at VRA, GRA, and KNUST.
+        <p className="text-ink-2 max-w-lg leading-relaxed">
+          Cybersecurity, networking, data, development, and Web3 — aligned with my work at VRA, GRA, and KNUST.
         </p>
       </motion.div>
 
-      <motion.div
-        variants={sectionVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="glass rounded-2xl p-8 mb-10"
-      >
-        <p className="font-mono text-xs text-cyan uppercase tracking-[3px] mb-3">// top skills</p>
-        <h3 className="text-xl font-semibold mb-4">Top skills</h3>
+      <motion.div variants={section} initial="hidden" whileInView="visible" viewport={{ once: true }} className="glass rounded-card p-7 mb-8">
+        <p className="eyebrow mb-3">// top skills</p>
         <div className="flex flex-wrap gap-2">
           {topSkills.map((s, i) => (
             <motion.span
               key={s}
-              className="px-4 py-2 rounded-xl text-sm font-semibold font-mono text-cyan
-                bg-[rgba(0,212,255,0.08)] border border-[rgba(0,212,255,0.25)] cursor-default"
-              initial={{ opacity: 0, scale: 0 }}
+              className="px-4 py-2 rounded-pill text-[0.88rem] font-semibold font-mono text-cyan
+                bg-cyan/8 border border-cyan/25 cursor-default transition-colors duration-fast hover:bg-cyan/15"
+              initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1, type: 'spring', stiffness: 200 }}
-              whileHover={{ scale: 1.1, backgroundColor: 'rgba(0,212,255,0.15)' }}
+              transition={{ delay: i * 0.08, type: 'spring', stiffness: 260, damping: 18 }}
+              whileHover={{ scale: 1.06 }}
             >
               {s}
             </motion.span>
@@ -155,32 +128,25 @@ export default function Skills() {
         </div>
       </motion.div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6 mb-12">
+      <div className="grid sm:grid-cols-2 gap-6 mb-10">
         {skills.map((skill, i) => (
           <SkillCard key={skill.title} skill={skill} index={i} />
         ))}
       </div>
 
-      <motion.div
-        variants={sectionVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="glass rounded-2xl p-8"
-      >
-        <p className="font-mono text-xs text-cyan uppercase tracking-[3px] mb-3">// languages</p>
-        <h3 className="text-xl font-semibold mb-4">Languages</h3>
+      <motion.div variants={section} initial="hidden" whileInView="visible" viewport={{ once: true }} className="glass rounded-card p-7">
+        <p className="eyebrow mb-3">// languages</p>
         <div className="flex flex-wrap gap-2">
           {languages.map((lang, i) => (
             <motion.span
               key={lang}
-              className="px-3 py-1.5 rounded-full text-sm font-mono text-slate-300
-                bg-white/[0.03] border border-[rgba(0,212,255,0.15)] cursor-default"
-              initial={{ opacity: 0, y: 10 }}
+              className="px-3 py-1.5 rounded-pill text-[0.85rem] font-mono text-ink-2
+                bg-ink/[0.03] border border-cyan/15 cursor-default transition-colors duration-fast hover:border-cyan/40"
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.4 }}
-              whileHover={{ scale: 1.08, borderColor: 'rgba(0,212,255,0.4)' }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+              whileHover={{ scale: 1.05 }}
             >
               {lang}
             </motion.span>

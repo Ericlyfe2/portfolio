@@ -9,25 +9,27 @@ import Activities from './components/Activities'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ParticleCanvas from './components/ParticleCanvas'
-import Scene3D from './components/Scene3D'
+import { ThemeProvider } from './context/ThemeContext'
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-bg-base text-slate-200">
-      <ParticleCanvas />
-      <Scene3D />
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Education />
-        <EventGallery />
-        <Activities />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <ThemeProvider>
+      <div className="relative min-h-screen bg-bg-base text-ink antialiased">
+        {/* Single global background layer */}
+        <ParticleCanvas />
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          <Education />
+          <EventGallery />
+          <Activities />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </ThemeProvider>
   )
 }

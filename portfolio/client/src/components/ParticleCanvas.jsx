@@ -9,6 +9,8 @@ export default function ParticleCanvas() {
     let animId
     const mouse = { x: -1000, y: -1000 }
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
     const resize = () => {
       canvas.width = window.innerWidth
       canvas.height = window.innerHeight
@@ -16,23 +18,21 @@ export default function ParticleCanvas() {
     resize()
     window.addEventListener('resize', resize)
 
-    const handleMouse = (e) => {
-      mouse.x = e.clientX
-      mouse.y = e.clientY
-    }
-    window.addEventListener('mousemove', handleMouse)
-    window.addEventListener('mouseleave', () => { mouse.x = -1000; mouse.y = -1000 })
+    const handleMouse = (e) => { mouse.x = e.clientX; mouse.y = e.clientY }
+    const handleLeave = () => { mouse.x = -1000; mouse.y = -1000 }
+    window.addEventListener('mousemove', handleMouse, { passive: true })
+    window.addEventListener('mouseleave', handleLeave)
 
-    const COLORS = ['#00d4ff', '#7c3aed', '#00ff88', '#a855f7']
-    const COUNT = window.innerWidth < 768 ? 35 : 70
+    const COLORS = ['#22d3ee', '#7c3aed', '#34d399', '#a78bfa']
+    const COUNT = window.innerWidth < 768 ? 26 : 46
 
     const particles = Array.from({ length: COUNT }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.6,
-      vy: (Math.random() - 0.5) * 0.6,
-      r: Math.random() * 2 + 0.5,
-      baseAlpha: Math.random() * 0.5 + 0.15,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.6 + 0.6,
+      baseAlpha: Math.random() * 0.35 + 0.12,
       alpha: 0,
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
       pulseSpeed: Math.random() * 0.02 + 0.01,
@@ -42,10 +42,7 @@ export default function ParticleCanvas() {
     let time = 0
 
     const draw = () => {
-      if (document.hidden) {
-        animId = requestAnimationFrame(draw)
-        return
-      }
+      if (document.hidden) { animId = requestAnimationFrame(draw); return }
       time += 0.016
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
@@ -58,28 +55,17 @@ export default function ParticleCanvas() {
 
         const dx = mouse.x - p.x
         const dy = mouse.y - p.y
-        const dist = Math.sqrt(dx * dx + dy * dy)
-        if (dist < 150) {
-          p.vx -= dx / dist * 0.02
-          p.vy -= dy / dist * 0.02
+        const dist = Math.hypot(dx, dy)
+        if (dist < 140) {
+          p.vx -= (dx / dist) * 0.015
+          p.vy -= (dy / dist) * 0.015
           p.vx *= 0.98
           p.vy *= 0.98
         }
 
-        const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy)
-        p.vx = Math.min(Math.max(p.vx, -1.2), 1.2)
-        p.vy = Math.min(Math.max(p.vy, -1.2), 1.2)
-
-        p.alpha = p.baseAlpha + Math.sin(time * p.pulseSpeed + p.pulseOffset) * 0.1
-
-        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3)
-        gradient.addColorStop(0, p.color)
-        gradient.addColorStop(1, 'transparent')
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2)
-        ctx.fillStyle = gradient
-        ctx.globalAlpha = p.alpha * 0.3
-        ctx.fill()
+        p.vx = Math.min(Math.max(p.vx, -0.9), 0.9)
+        p.vy = Math.min(Math.max(p.vy, -0.9), 0.9)
+        p.alpha = p.baseAlpha + Math.sin(time * p.pulseSpeed + p.pulseOffset) * 0.08
 
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
@@ -93,55 +79,39 @@ export default function ParticleCanvas() {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x
           const dy = particles[i].y - particles[j].y
-          const dist = Math.sqrt(dx * dx + dy * dy)
-          if (dist < 140) {
-            const alpha = (1 - dist / 140) * 0.15
+          const dist = Math.hypot(dx, dy)
+          if (dist < 130) {
             ctx.beginPath()
             ctx.moveTo(particles[i].x, particles[i].y)
             ctx.lineTo(particles[j].x, particles[j].y)
-            ctx.strokeStyle = '#00d4ff'
-            ctx.globalAlpha = alpha
+            ctx.strokeStyle = '#22d3ee'
+            ctx.globalAlpha = (1 - dist / 130) * 0.12
             ctx.lineWidth = 0.6
-            ctx.stroke()
-
-            ctx.strokeStyle = '#a855f7'
-            ctx.globalAlpha = alpha * 0.4
-            ctx.lineWidth = 1.5
             ctx.stroke()
             ctx.globalAlpha = 1
           }
         }
       }
 
-      const mx = mouse.x
-      const my = mouse.y
-      if (mx > 0 && my > 0) {
-        const gradient = ctx.createRadialGradient(mx, my, 0, mx, my, 200)
-        gradient.addColorStop(0, 'rgba(0, 212, 255, 0.04)')
-        gradient.addColorStop(0.5, 'rgba(124, 58, 237, 0.02)')
-        gradient.addColorStop(1, 'transparent')
-        ctx.beginPath()
-        ctx.arc(mx, my, 200, 0, Math.PI * 2)
-        ctx.fillStyle = gradient
-        ctx.fill()
-      }
-
+      if (reduceMotion) return
       animId = requestAnimationFrame(draw)
     }
 
     draw()
+
     return () => {
       cancelAnimationFrame(animId)
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', handleMouse)
-      window.removeEventListener('mouseleave', () => {})
+      window.removeEventListener('mouseleave', handleLeave)
     }
   }, [])
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 w-full h-full z-0 opacity-40 pointer-events-none"
+      aria-hidden="true"
+      className="fixed inset-0 w-full h-full z-0 opacity-30 pointer-events-none"
     />
   )
 }
