@@ -300,3 +300,6 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-03, session 1 (commit robotics photo)
 - Request: commit the working tree changes.
 - Rebuilt `client/dist` and committed it with the gallery change, the new photo and these notes on `cleanup-and-fixes`. Not pushed.
+
+### 2026-12-03, session 1 (push robotics photo)
+- Eric asked to push. Committed this entry and pushed `cleanup-and-fixes`. No pull request opened, `main` not changed.
