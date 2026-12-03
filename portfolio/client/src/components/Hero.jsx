@@ -3,8 +3,8 @@ import { motion } from 'framer-motion'
 import Icon from './Icon'
 
 const phrases = [
-  'Software Engineering & Cybersecurity @ VRA',
-  'Final-year Computer Science @ KNUST',
+  'Software Engineering & Cybersecurity',
+  'Computer Science graduate · KNUST',
   'Full-stack: Python · C#/.NET · Node.js',
   'Networks, firewalls & threat monitoring',
   'MySQL · MongoDB · Cloud & Web3',
@@ -148,9 +148,9 @@ export default function Hero() {
         </motion.div>
 
         <motion.p variants={item} className="text-ink-2 leading-relaxed max-w-xl mb-9 text-step-0">
-          Security-minded full-stack developer. I build and harden applications — from React
-          front-ends to Python and .NET services — inside critical environments like Ghana&apos;s
-          national power grid.
+          Security-minded full-stack developer. I build and harden applications, from React
+          front-ends to Python and .NET services, with experience inside critical environments
+          like Ghana&apos;s national power grid.
         </motion.p>
 
         <motion.div variants={item} className="flex flex-wrap gap-3">

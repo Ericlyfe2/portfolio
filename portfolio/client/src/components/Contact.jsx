@@ -6,7 +6,7 @@ const links = [
   { icon: 'fa-whatsapp', box: 'bg-[#25D366]/10 text-[#25D366]', label: 'WhatsApp', sub: '+233 278 245 061', href: 'https://wa.me/233278245061' },
   { icon: 'fa-envelope', box: 'bg-cyan/10 text-cyan', label: 'Email', sub: 'ericlyfe2@gmail.com', href: 'mailto:ericlyfe2@gmail.com' },
   { icon: 'fa-linkedin-in', box: 'bg-[rgba(10,102,194,0.2)] text-[#4aa3f0]', label: 'LinkedIn', sub: 'linkedin.com/in/eric-asante-abb1052a2', href: 'https://www.linkedin.com/in/eric-asante-abb1052a2/' },
-  { icon: 'fa-github', box: 'bg-white/5 text-white', label: 'GitHub', sub: 'github.com/Ericlyfe2', href: 'https://github.com/Ericlyfe2' },
+  { icon: 'fa-github', box: 'bg-ink/5 text-ink', label: 'GitHub', sub: 'github.com/Ericlyfe2', href: 'https://github.com/Ericlyfe2' },
 ]
 
 const listItem = {
