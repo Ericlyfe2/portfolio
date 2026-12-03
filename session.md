@@ -20,7 +20,7 @@ Do not put passwords, keys or other secret values in this file.
 2. Add a `.gitignore` and stop tracking both `.env` files.
 3. Optionally purge them from git history (rewrites history and needs a force push). This does not replace step 1.
 
-Status: **partly done, still exposed.** Step 2 is committed on branch `redesign-and-env-cleanup` (not pushed). The files are still public on GitHub and in history. Step 1 (revoke the password) is not confirmed.
+Status: Step 1 done: Eric reported on 2026-12-03 that the app password is revoked (not independently verified). Step 2 is on branch `redesign-and-env-cleanup`; `main` still tracks the files until it is merged. Step 3 not done, so the old values remain in history.
 
 After the removal is committed, pulling it into another clone will delete that clone's `.env` files, so keep a copy there.
 
@@ -142,7 +142,7 @@ Server weaknesses, relevant only if it is ever deployed:
 ## 5. Current state of the repository (2026-12-03)
 
 - Local `main` matches `origin/main` (last commit `78bc80ff`).
-- **A large redesign is committed only locally**, on branch `redesign-and-env-cleanup`: source and asset changes, plus new files (`Icon.jsx`, `ThemeToggle.jsx`, `context/`, `useMediaQuery.js`, `.webp` images, `favicon.svg`). It adds light mode, new design tokens, lucide icons and WebP images in place of PNG.
+- **A large redesign is on branch `redesign-and-env-cleanup`** (not merged into `main`): source and asset changes, plus new files (`Icon.jsx`, `ThemeToggle.jsx`, `context/`, `useMediaQuery.js`, `.webp` images, `favicon.svg`). It adds light mode, new design tokens, lucide icons and WebP images in place of PNG.
 - `node_modules` is committed: 23,337 of 23,411 tracked files (counted before the `.env` removal). This is why `git status` is very noisy. The root `.gitignore` ignores new files there but does not untrack existing ones.
 - `client/dist` is also committed.
 - Production build: **passes** (Vite 8.0.3, Node 24.19.0). JS 438 kB (142 kB gzip), CSS 38 kB.
@@ -154,8 +154,8 @@ Server weaknesses, relevant only if it is ever deployed:
 
 | Priority | Issue |
 |---|---|
-| Critical | SMTP credentials public (section 1) |
-| High | Redesign is committed locally but not pushed |
+| Low | Revoked SMTP credentials still in git history and on `main` (section 1) |
+| High | Redesign branch not yet merged into `main` |
 | High | `node_modules` and `dist` still tracked |
 | Medium | Dates may be outdated for December 2026: education "Sep 2022 – Sep 2026, In Progress", "Final-year", "2025 / 2026 Current", VRA "Present". Needs Eric to confirm |
 | Medium | Light mode, from reading the code: gallery captions use dark text over a dark overlay, and the GitHub contact icon is white on a light background |
@@ -203,3 +203,6 @@ Server weaknesses, relevant only if it is ever deployed:
 - Left out: tracked `node_modules` changes, `.opencode/`, `.playwright-mcp/`, `ui-audit/`.
 - Not pushed, not merged into `main`.
 - Before pushing: this file describes the exposed credentials and the repo is public, so revoke the password first.
+### 2026-12-03, session 1 (push)
+- Eric reported the app password revoked and asked to push.
+- Pushing `redesign-and-env-cleanup` to `origin`, including this log entry. No pull request opened, nothing merged into `main`.
