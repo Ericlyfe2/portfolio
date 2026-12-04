@@ -103,6 +103,39 @@ All of this is switched off when the visitor's system asks for reduced motion.
 
 To find a section's position, use `lib/sectionTop.js`, not `offsetTop` or the section's own rectangle: the animated wrapper distorts those.
 
+### Active components
+
+| Component | Section id | What it shows |
+|---|---|---|
+| `Navbar` | | Fixed header, highlights the current section, mobile menu, theme toggle |
+| `Hero` | `hero` | Name, typewriter line (5 phrases), buttons (Experience, Contact, WhatsApp), 4 stats, graduation photo with a label |
+| `About` | `about` | `ProfileTerminal` (a terminal panel that types out background, builds and languages, with a Contact button), summary, skill chips |
+| `Skills` | `skills` | Animated `TrueFocus` heading, top skills, 4 skill cards, languages (English, French, Twi) |
+| `Experience` | `experience` | Timeline: KNUST Academic Board head (2025/26), VRA intern (Oct to Dec 2025), GRA intern (2024) |
+| `Education` | `education` | BSc Computer Science, KNUST, Sep 2022 to Sep 2026, completed |
+| `EventGallery` | `gallery` | 3 photos: robotics challenge beside the heading, community event, DevFest Accra |
+| `Activities` | `activities` | 8 cards: certifications, award, GlobalBridge, Noventra Technologies, Crescendo, leadership roles |
+| `Contact` | `contact` | Phone, WhatsApp, email, LinkedIn, GitHub, and a message form |
+| `Footer` | | Logo, copyright, social links |
+| `ParticleCanvas` | | 2D canvas of drifting linked dots that react to the mouse |
+
+Helpers: `Icon` (maps old Font Awesome names to lucide icons; unknown names render nothing), `ThemeToggle`, `TrueFocus`, and the animation pieces described above.
+
+**Content is hard-coded** in arrays at the top of each section file. To change text, edit the matching component. `ProfileTerminal` keeps its own copy of some facts, so update it too. A new icon name must also be added to `Icon.jsx`.
+
+### Theme and styling
+
+- Dark is the default. Light mode adds the `.light` class on `<html>`.
+- The choice is saved in `localStorage` under `theme`.
+- Switching uses the View Transitions API (circular wipe), skipped for reduced motion or unsupported browsers.
+- Colours are CSS variables (RGB channels) in `index.css`, exposed as Tailwind colours in `tailwind.config.js`.
+- Fonts: Space Grotesk and JetBrains Mono from Google Fonts.
+- Shared classes: `section-pad`, `glass`, `gradient-text`, `grid-bg`, `eyebrow`, `radial-glow`.
+
+### Unused code
+
+None among source files: everything under `client/src` is reachable from `main.jsx`. On 2026-12-03, 24 unused components, 3 CSS files, `HyperSpeedPresets.js`, 2 hooks and the packages `@react-three/drei`, `@react-three/fiber`, `axios`, `gsap`, `ogl`, `react-scroll` and `three` were removed. They can be recovered from git history.
+
 ---
 
 ## 4. How the contact form and server work
@@ -124,7 +157,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `387f2579` (pull requests 1 to 7 merged).
+- `origin/main` is at merge commit `613a348c` (pull requests 1 to 8 merged).
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -138,11 +171,9 @@ Server weaknesses, relevant only if it is ever deployed:
 | Medium | `npm audit` reports vulnerabilities in client packages (see the activity log). Not fixed |
 | Low | Revoked SMTP credentials still in git history (section 1) |
 | Low | `client/dist` is still tracked |
-| Low | `About` passes no `iconUrl` or `grainUrl` to `ProfileCard`, so placeholder strings end up in CSS |
 | Low | Saved light theme is applied after React loads, so a dark flash is likely |
 | Low | Server weaknesses (section 4) |
 | Low | At about 800px wide the navbar logo runs into the first link |
-| Low | On the About card the name and title overlay the face in the photo |
 | Note | `.opencode/skills/portfolio/SKILL.md` is outdated (mentions removed components and packages) |
 | Note | The Contact section lists different numbers for Phone and WhatsApp. Confirm this is intended |
 
@@ -405,5 +436,41 @@ Server weaknesses, relevant only if it is ever deployed:
 - Eric asked to push. Committed this entry and pushed `cleanup-and-fixes` (label fix `19d78099`). No pull request opened, `main` not changed.
 
 ### 2026-12-04, session 1 (label fix pull request)
+- Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
+- Committed this entry and pushed first.
+
+### 2026-12-04, session 1 (Auto-fix on pull request 8)
+- Turned on Auto-fix at Eric's request.
+- Status at that time: 2 checks passing, 1 pending, none failing, mergeable. Not merged.
+- This entry is not committed, to avoid restarting the checks.
+
+### Auto-fix event: deployment comments on pull request 8
+- Two bot comments (Vercel and Cloudflare Pages) were deployment notices. No change requested; no code changes, replies or pushes.
+- Cloudflare reported a successful deployment of commit `7410b79`. Preview sites not opened.
+- This entry is not committed.
+
+### 2026-12-04, session 1 (merge of pull request 8)
+- Eric asked to merge. All 3 checks passed on `7410b79f` and it was mergeable.
+- Merged into `main` with merge commit `613a348c`. The branch was not deleted; local `main` was not updated.
+- Verified: `origin/main` has the same files as the merged branch head. Live site not re-opened.
+- These latest entries are not committed.
+
+### 2026-12-04, session 1 (About card replaced)
+- Request: remove the photo card in the About section and put something else there that shows knowledge of Eric.
+- Added `components/ProfileTerminal.jsx`; edited `About.jsx`; deleted `ProfileCard.jsx` and `ProfileCard.css` (recoverable from git history). `public/profile.webp` is still used by the hero.
+- The terminal's facts are taken from the other sections.
+- Verified: build to a temporary folder passed; local preview at 1280x800 in dark and light mode: all lines appear. The Contact button scrolled to Contact. At 375px in dark mode: no overflow, no console errors. A small change afterwards to keep labels beside their values was not viewed at phone width.
+- Used a temporary `.claude/launch.json`, then removed it.
+- Fixed this file: the 3D animation update on 2026-12-03 had accidentally cut the "Active components", "Theme and styling" and "Unused code" parts of section 3, and that cut reached `main`. They are restored.
+- Not committed or pushed. `client/dist` not rebuilt, so the live site is unchanged.
+
+### 2026-12-04, session 1 (commit About panel)
+- Request: commit the working tree changes.
+- Rebuilt `client/dist` and committed it with the terminal panel, the removal of the old profile card and these notes, including the restored section 3 and earlier uncommitted entries, on `cleanup-and-fixes`. Not pushed.
+
+### 2026-12-04, session 1 (push About panel)
+- Eric asked to push. Committed this entry and pushed `cleanup-and-fixes` (About panel commit `39d365a3`). No pull request opened, `main` not changed.
+
+### 2026-12-04, session 1 (About panel pull request)
 - Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
 - Committed this entry and pushed first.
