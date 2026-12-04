@@ -508,3 +508,7 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-04, session 1 (commit menu fix and link preview)
 - Request: commit the working tree changes.
 - Rebuilt `client/dist` and committed it with the mobile menu fix and animated backdrop, the link preview image and tags, and these notes (including the uncommitted pull request 9 entries) on `cleanup-and-fixes`. Not pushed, so the live site is unchanged.
+
+### 2026-12-04, session 1 (push menu fix and link preview)
+- Request: push the commit.
+- Pushed `cleanup-and-fixes` with commit `b1120cd5` and this note. No pull request or merge, so the live site is unchanged.
