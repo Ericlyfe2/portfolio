@@ -547,3 +547,7 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-04, session 1 (commit light theme)
 - Request: commit the working tree changes.
 - Rebuilt `client/dist` and committed it with the light-theme-first source changes and these notes on `cleanup-and-fixes`. Not pushed, so the live site is unchanged.
+
+### 2026-12-04, session 1 (push light theme)
+- Request: push the commit.
+- Pushed `cleanup-and-fixes` with commit `b6ab34d5` and this note. No pull request or merge, so the live site is unchanged.
