@@ -400,3 +400,6 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-04, session 1 (commit label fix)
 - Request: commit the working tree changes.
 - Rebuilt `client/dist` and committed it with the hero label fix and these notes, including the earlier uncommitted entries, on `cleanup-and-fixes`. Not pushed.
+
+### 2026-12-04, session 1 (push label fix)
+- Eric asked to push. Committed this entry and pushed `cleanup-and-fixes` (label fix `19d78099`). No pull request opened, `main` not changed.
