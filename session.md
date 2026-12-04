@@ -467,3 +467,6 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-04, session 1 (commit About panel)
 - Request: commit the working tree changes.
 - Rebuilt `client/dist` and committed it with the terminal panel, the removal of the old profile card and these notes, including the restored section 3 and earlier uncommitted entries, on `cleanup-and-fixes`. Not pushed.
+
+### 2026-12-04, session 1 (push About panel)
+- Eric asked to push. Committed this entry and pushed `cleanup-and-fixes` (About panel commit `39d365a3`). No pull request opened, `main` not changed.
