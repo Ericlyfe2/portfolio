@@ -125,8 +125,8 @@ Helpers: `Icon` (maps old Font Awesome names to lucide icons; unknown names rend
 
 ### Theme and styling
 
-- Dark is the default. Light mode adds the `.light` class on `<html>`.
-- The choice is saved in `localStorage` under `theme`.
+- Light is the default. Light mode is the `.light` class on `<html>`, set in `index.html` itself.
+- A theme is saved only when the visitor uses the toggle, in `localStorage` under `theme-choice` (the old `theme` key is ignored). An inline script in `index.html` applies a saved dark choice before the first paint.
 - Switching uses the View Transitions API (circular wipe), skipped for reduced motion or unsupported browsers.
 - Colours are CSS variables (RGB channels) in `index.css`, exposed as Tailwind colours in `tailwind.config.js`.
 - Fonts: Space Grotesk and JetBrains Mono from Google Fonts.
@@ -171,7 +171,7 @@ Server weaknesses, relevant only if it is ever deployed:
 | Medium | `npm audit` reports vulnerabilities in client packages (see the activity log). Not fixed |
 | Low | Revoked SMTP credentials still in git history (section 1) |
 | Low | `client/dist` is still tracked |
-| Low | Saved light theme is applied after React loads, so a dark flash is likely |
+| Low | In light mode the green WhatsApp button text looks faint |
 | Low | Server weaknesses (section 4) |
 | Low | At about 800px wide the navbar logo runs into the first link |
 | Note | `.opencode/skills/portfolio/SKILL.md` is outdated (mentions removed components and packages) |
@@ -536,3 +536,14 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-04, session 1 (commit and push session notes)
 - Request: commit and push `session.md`.
 - Committed the uncommitted entries (Auto-fix, deployment comments and merge of pull request 10) with this one and pushed `cleanup-and-fixes`. Only `session.md` changed. No pull request opened, so these notes are not on `main` yet.
+
+### 2026-12-04, session 1 (light theme first)
+- Request: visitors should see the light theme first, then choose light or dark.
+- Changed `context/ThemeContext.jsx` (default light; saves only on toggle, under `theme-choice`; updates the browser theme colour) and `client/index.html` (`class="light"`, light theme colour, inline script for a saved dark choice). The old `theme` key was written on every visit, so it is ignored: all past visitors see light once, including anyone who had picked dark.
+- Verified on the local dev server: with the old `theme=dark` key the page opened light; toggling to dark survived a reload; toggling back saved light; hero viewed in light at 1280x800; build to a temporary folder passed. Console showed "Transition was aborted ... Document hidden" errors from toggling while the preview pane was hidden. Other sections were not re-viewed; the first-paint behaviour was not timed.
+- Used a temporary `.claude/launch.json`, then removed it.
+- Not committed or pushed. `client/dist` not rebuilt, so the live site is unchanged.
+
+### 2026-12-04, session 1 (commit light theme)
+- Request: commit the working tree changes.
+- Rebuilt `client/dist` and committed it with the light-theme-first source changes and these notes on `cleanup-and-fixes`. Not pushed, so the live site is unchanged.

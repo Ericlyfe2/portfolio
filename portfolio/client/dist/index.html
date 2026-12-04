@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,16 @@
       name="description"
       content="Eric Asante — Software engineering and cybersecurity. Full-stack developer (Python, C#/.NET, Node.js) and Computer Science graduate of KNUST, based in Accra, Ghana."
     />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#f8fafc" />
+    <!-- Light by default. Switch to dark before the first paint if the visitor chose it. -->
+    <script>
+      try {
+        if (localStorage.getItem('theme-choice') === 'dark') {
+          document.documentElement.classList.remove('light')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#05070d')
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
@@ -33,8 +42,8 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-Csck0pXP.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-C2jYbuau.css">
+    <script type="module" crossorigin src="/assets/index-Cz7ItkYz.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BPBz2Qls.css">
   </head>
   <body>
     <div id="root"></div>
