@@ -512,3 +512,7 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-04, session 1 (push menu fix and link preview)
 - Request: push the commit.
 - Pushed `cleanup-and-fixes` with commit `b1120cd5` and this note. No pull request or merge, so the live site is unchanged.
+
+### 2026-12-04, session 1 (menu fix pull request)
+- Request: create a pull request for `cleanup-and-fixes` into `main`.
+- No open pull request existed for the branch. Committed this note, pushed, and opened one. Not merged, so the live site is unchanged.
