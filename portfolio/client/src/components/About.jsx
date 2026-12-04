@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
-import ProfileCard from './ProfileCard'
+import ProfileTerminal from './ProfileTerminal'
 import { Card3D } from './ThreeD'
-import sectionTop from '../lib/sectionTop'
 
 const chips = [
   'Bash', 'Cybersecurity', 'Internet Security', 'Python', 'C#', '.NET',
@@ -20,22 +19,8 @@ export default function About() {
     <section id="about" className="relative section-pad bg-bg-2">
       <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="flex justify-center">
-          <Card3D side={-1} tilt={14} className="max-w-[340px] w-full">
-            <ProfileCard
-              name="Eric Asante"
-              title="Software Engineering & Cybersecurity"
-              handle="Ericlyfe2"
-              status="Open to opportunities"
-              contactText="Contact Me"
-              avatarUrl="/profile.webp"
-              showUserInfo={true}
-              enableTilt={false}
-              behindGlowEnabled={false}
-              onContactClick={() => {
-                const y = sectionTop('contact')
-                if (y !== null) window.scrollTo({ top: y - 60, behavior: 'smooth' })
-              }}
-            />
+          <Card3D side={-1} tilt={6} className="w-full max-w-lg">
+            <ProfileTerminal />
           </Card3D>
         </div>
 
