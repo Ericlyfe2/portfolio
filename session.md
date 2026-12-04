@@ -107,7 +107,7 @@ To find a section's position, use `lib/sectionTop.js`, not `offsetTop` or the se
 
 | Component | Section id | What it shows |
 |---|---|---|
-| `Navbar` | | Fixed header, highlights the current section, mobile menu, theme toggle |
+| `Navbar` | | Fixed header, highlights the current section, theme toggle, full-screen mobile menu with an animated backdrop (`MenuBackdrop.jsx`: CSS orbs, 3D grid floor, rings, beam, sparks, cubes). Do not animate height to or from `auto` there: framer-motion then resets the scroll and cancels the jump to a section |
 | `Hero` | `hero` | Name, typewriter line (5 phrases), buttons (Experience, Contact, WhatsApp), 4 stats, graduation photo with a label |
 | `About` | `about` | `ProfileTerminal` (a terminal panel that types out background, builds and languages, with a Contact button), summary, skill chips |
 | `Skills` | `skills` | Animated `TrueFocus` heading, top skills, 4 skill cards, languages (English, French, Twi) |
@@ -157,7 +157,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `613a348c` (pull requests 1 to 8 merged).
+- `origin/main` is at merge commit `539d2936` (pull requests 1 to 9 merged).
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -474,3 +474,45 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-04, session 1 (About panel pull request)
 - Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
 - Committed this entry and pushed first.
+
+### 2026-12-04, session 1 (Auto-fix on pull request 9)
+- Turned on Auto-fix at Eric's request.
+- Status at that time: 1 check passing, 1 pending, none failing, mergeable. Not merged.
+- This entry is not committed, to avoid restarting the checks.
+
+### 2026-12-04, session 1 (Vercel comment on pull request 9)
+- Auto-fix reported one new comment on pull request 9: the Vercel bot deployment notice. It asks for no change.
+- No code change, reply, commit or push. This entry is uncommitted so the checks do not restart.
+
+### 2026-12-04, session 1 (merge pull request 9)
+- Request: merge pull request 9.
+- Before merging: mergeable and clean; Cloudflare Pages, Vercel and Vercel Preview Comments checks passed.
+- Merged with a merge commit `539d2936`. After fetching, `origin/main` and the branch head `2b851fcd` have no file differences.
+- Updated the `origin/main` line in section 5. Vercel reported the deployment of the merge commit complete, and the live site then served bundle `index-DZH0HTCl.js` (same name as the committed one) containing the terminal panel text. The panel was not viewed in a browser on the live site. The branch was kept; local `main` was not updated. These notes are uncommitted.
+
+### 2026-12-04, session 1 (mobile menu fix and animated backdrop)
+- Request (with a screenshot of the mobile menu): clicking a link such as Skills should go to that section; add massive visible animations to the menu background.
+- Reproduced on the live site at 375x812: after tapping Skills the page stayed at the top. Cause: the menu closing from height `auto` made framer-motion call `window.scrollTo` to restore the old position, which cancelled the smooth scroll. My earlier note that mobile menu navigation worked was wrong for the current site.
+- Changed `Navbar.jsx` (full-screen menu that opens with a circular reveal, large numbered links that flip in, no height animation), added `MenuBackdrop.jsx`, appended menu styles to `index.css` (movement off for reduced motion).
+- Verified on the local dev server at 375x812: About, Skills, Experience, Education, Highlights and Contact landed 71px from the top (the intended offset); Gallery landed within 18px of it, cause not confirmed. Menu viewed in dark and light, no console errors, no horizontal overflow, build to a temporary folder passed. Not tested on a real phone; frame rate not measured; reduced motion not viewed.
+- Used a temporary `.claude/launch.json` (dev server took port 5174), then removed it.
+- Not committed or pushed. `client/dist` not rebuilt, so the live site still has the bug.
+
+### 2026-12-04, session 1 (link preview image)
+- Request: make the graduation photo with its "KNUST · Computer Science" label appear whenever the live site link is sent to someone.
+- The site had no `og:image` tag. Added `portfolio/client/public/og-image.jpg` (1200x630, about 81 KB: the portrait with the label, centred on a blurred copy; rendered from `profile.webp` with headless Edge) and Open Graph and Twitter card tags in `portfolio/client/index.html`, using the full live address.
+- Verified: image viewed; build to a temporary folder passed and contains the tags and image. Not testable in a chat app until deployed. Apps that already previewed the link may show a cached version for a while.
+- If the site address changes, update the addresses in `index.html`.
+- Not committed or pushed. `client/dist` not rebuilt, so the live site is unchanged.
+
+### 2026-12-04, session 1 (commit menu fix and link preview)
+- Request: commit the working tree changes.
+- Rebuilt `client/dist` and committed it with the mobile menu fix and animated backdrop, the link preview image and tags, and these notes (including the uncommitted pull request 9 entries) on `cleanup-and-fixes`. Not pushed, so the live site is unchanged.
+
+### 2026-12-04, session 1 (push menu fix and link preview)
+- Request: push the commit.
+- Pushed `cleanup-and-fixes` with commit `b1120cd5` and this note. No pull request or merge, so the live site is unchanged.
+
+### 2026-12-04, session 1 (menu fix pull request)
+- Request: create a pull request for `cleanup-and-fixes` into `main`.
+- No open pull request existed for the branch. Committed this note, pushed, and opened one. Not merged, so the live site is unchanged.

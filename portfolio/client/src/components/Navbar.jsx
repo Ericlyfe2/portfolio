@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import Icon from './Icon'
 import ThemeToggle from './ThemeToggle'
+import MenuBackdrop from './MenuBackdrop'
 import sectionTop from '../lib/sectionTop'
 
 const links = [
@@ -15,10 +16,22 @@ const links = [
 
 const NAV_H = 72
 
+const menuLinks = [...links, { label: 'Contact', href: '#contact' }]
+const reveal = {
+  hidden: { clipPath: 'circle(0% at 92% 0%)' },
+  show: { clipPath: 'circle(160% at 92% 0%)', transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.07, delayChildren: 0.1 } },
+  gone: { clipPath: 'circle(0% at 92% 0%)', transition: { duration: 0.35, ease: 'easeIn' } },
+}
+const flip = {
+  hidden: { opacity: 0, x: -90, rotateY: -80 },
+  show: { opacity: 1, x: 0, rotateY: 0, transition: { type: 'spring', stiffness: 110, damping: 14 } },
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState('')
+  const reduce = useReducedMotion()
 
   useEffect(() => {
     const onScroll = () => {
@@ -47,7 +60,7 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b border-line
-        ${scrolled ? 'bg-bg-base/85 backdrop-blur-xl shadow-card' : 'bg-transparent'}`}
+        ${menuOpen ? 'bg-bg-base' : scrolled ? 'bg-bg-base/85 backdrop-blur-xl shadow-card' : 'bg-transparent'}`}
     >
       <nav
         className="flex items-center justify-between px-6 md:px-gutter transition-all duration-200"
@@ -121,24 +134,32 @@ export default function Navbar() {
         {menuOpen && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden overflow-hidden bg-bg-2/95 backdrop-blur-xl border-b border-line"
+            variants={reveal}
+            initial={reduce ? false : 'hidden'}
+            animate="show"
+            exit="gone"
+            className="md:hidden absolute top-full inset-x-0 bg-bg-base border-t border-line"
+            style={{ height: `calc(100dvh - ${scrolled ? 60 : NAV_H}px)` }}
           >
-            <ul className="py-2 list-none">
-              {[...links, { label: 'Contact', href: '#contact' }].map(({ label, href }) => (
-                <li key={href}>
-                  <button
-                    onClick={() => scrollTo(href.slice(1))}
-                    className="w-full text-left px-6 py-3 text-ink-2 hover:text-cyan
-                      hover:bg-cyan/5 transition-colors duration-fast text-[0.95rem]"
-                  >
-                    {label}
-                  </button>
-                </li>
-              ))}
+            <MenuBackdrop />
+            <ul className="relative h-full overflow-y-auto overscroll-contain py-4 list-none">
+              {menuLinks.map(({ label, href }, i) => {
+                const id = href.slice(1)
+                return (
+                  <motion.li key={id} variants={flip} style={{ transformPerspective: 700, originX: 0 }}>
+                    <button
+                      onClick={() => scrollTo(id)}
+                      aria-current={active === id ? 'true' : undefined}
+                      className={`group w-full flex items-baseline gap-4 text-left px-6 py-3 text-2xl font-semibold
+                        active:bg-cyan/10 hover:text-cyan transition-colors duration-fast
+                        ${active === id ? 'text-cyan' : 'text-ink'}`}
+                    >
+                      <span aria-hidden="true" className="font-mono text-[0.75rem] text-cyan">0{i + 1}</span>
+                      <span className="group-hover:translate-x-2 transition-transform duration-fast">{label}</span>
+                    </button>
+                  </motion.li>
+                )
+              })}
             </ul>
           </motion.div>
         )}

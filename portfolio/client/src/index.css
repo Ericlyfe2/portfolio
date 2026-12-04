@@ -207,3 +207,85 @@
 @media (prefers-reduced-motion: reduce) {
   .cube-3d, .float-3d { animation: none; }
 }
+
+/* Mobile menu backdrop (see components/MenuBackdrop.jsx) */
+.menu-orb {
+  position: absolute;
+  width: 85vw;
+  height: 85vw;
+  border-radius: 9999px;
+  filter: blur(46px);
+  animation: menu-drift 7s ease-in-out infinite alternate;
+}
+.menu-orb-a { top: -15%; left: -30%; background: rgb(var(--glow-1) / 0.5); }
+.menu-orb-b { top: 30%; right: -40%; background: rgb(var(--glow-2) / 0.6); animation-duration: 9s; animation-delay: -3s; }
+.menu-orb-c { bottom: -18%; left: -10%; background: rgb(var(--neon) / 0.3); animation-duration: 11s; animation-delay: -5s; }
+.menu-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 42%;
+  perspective: 260px;
+  mask-image: linear-gradient(transparent, #000 55%);
+}
+.menu-grid {
+  position: absolute;
+  inset: -60% 0 0;
+  transform: rotateX(62deg);
+  transform-origin: bottom;
+  background-image:
+    linear-gradient(rgb(var(--cyan) / 0.55) 2px, transparent 2px),
+    linear-gradient(90deg, rgb(var(--cyan) / 0.55) 2px, transparent 2px);
+  background-size: 48px 48px;
+  animation: menu-grid 1.1s linear infinite;
+}
+.menu-ring {
+  position: absolute;
+  top: 38%;
+  right: -22%;
+  width: 70vw;
+  height: 70vw;
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--cyan) / 0.7);
+  opacity: 0;
+  animation: menu-ring 4.8s ease-out infinite;
+}
+.menu-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26%;
+  background: linear-gradient(transparent, rgb(var(--cyan) / 0.18), transparent);
+  animation: menu-beam 3.6s linear infinite;
+}
+.menu-spark {
+  position: absolute;
+  top: 100%;
+  border-radius: 9999px;
+  box-shadow: 0 0 12px 2px rgb(var(--cyan) / 0.7);
+  animation: menu-spark linear infinite;
+}
+@keyframes menu-drift {
+  from { transform: translate(0, 0) scale(0.85); }
+  to { transform: translate(22vw, 14vh) scale(1.3); }
+}
+@keyframes menu-grid { to { background-position: 0 48px; } }
+@keyframes menu-ring {
+  from { transform: scale(0.1); opacity: 0.9; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+@keyframes menu-beam {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(400%); }
+}
+@keyframes menu-spark {
+  from { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-orb, .menu-grid, .menu-ring, .menu-beam, .menu-spark { animation: none; }
+  .menu-beam, .menu-spark { display: none; }
+}
