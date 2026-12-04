@@ -251,7 +251,8 @@ export default function Hero() {
         </div>
         {/* Sits in front of the photo, so it shifts further as the photo tilts. */}
         <span
-          className="absolute left-3 sm:-left-5 bottom-8 glass rounded-pill px-4 py-2 text-[0.78rem] font-mono text-cyan shadow-card"
+          className="absolute left-3 sm:-left-5 bottom-8 rounded-pill px-4 py-2 text-[0.78rem] font-mono font-medium text-ink
+            bg-bg-base/90 border border-cyan/50 backdrop-blur shadow-card"
           style={{ transform: 'translateZ(70px)' }}
         >
           KNUST · Computer Science

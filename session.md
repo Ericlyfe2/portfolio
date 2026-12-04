@@ -124,7 +124,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `437679b1` (pull requests 1 to 6 merged).
+- `origin/main` is at merge commit `387f2579` (pull requests 1 to 7 merged).
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -142,6 +142,7 @@ Server weaknesses, relevant only if it is ever deployed:
 | Low | Saved light theme is applied after React loads, so a dark flash is likely |
 | Low | Server weaknesses (section 4) |
 | Low | At about 800px wide the navbar logo runs into the first link |
+| Low | On the About card the name and title overlay the face in the photo |
 | Note | `.opencode/skills/portfolio/SKILL.md` is outdated (mentions removed components and packages) |
 | Note | The Contact section lists different numbers for Phone and WhatsApp. Confirm this is intended |
 
@@ -149,6 +150,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 7. What was and was not checked
 
+- Live site animations (2026-12-04): checked on Vercel in the built-in browser, see the log. Not checked on a real phone, other browsers, Cloudflare, or for frame rate on the live site.
 - Scroll animations (2026-12-03): checked in a local preview at 1280x800 and phone width, see the log. Not checked on a real phone or in other browsers.
 - Checked in a local browser: gallery captions and contact links in light mode, the education card, page text for the new dates, no console errors.
 - Not checked: mobile layout, form delivery, external links, the production site.
@@ -360,5 +362,48 @@ Server weaknesses, relevant only if it is ever deployed:
 - Committed it on `cleanup-and-fixes` and pushed. `main` was not changed.
 
 ### 2026-12-03, session 1 (second notes pull request)
+- Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
+- Committed this entry and pushed first.
+
+### 2026-12-03, session 1 (Auto-fix on pull request 7)
+- Turned on Auto-fix at Eric's request.
+- Status at that time: 2 checks passing, 1 pending, none failing, mergeable. Not merged.
+- This entry is not committed, to avoid restarting the checks.
+
+### Auto-fix event: deployment comments on pull request 7
+- Two bot comments (Vercel and Cloudflare Pages) were deployment notices. No change requested; no code changes, replies or pushes.
+- Cloudflare reported a successful deployment of commit `08668f2`. Preview sites not opened.
+- This entry is not committed.
+
+### 2026-12-03, session 1 (merge of pull request 7)
+- Eric asked to merge. All 3 checks passed on `801c631b` and it was mergeable.
+- Merged into `main` with merge commit `387f2579`. The branch was not deleted; local `main` was not updated.
+- Verified: `origin/main` has the same files as the merged branch head. Vercel and Cloudflare Pages report success for the earlier animation merge `437679b1`. Live site not opened.
+- These latest entries are not committed.
+
+### 2026-12-04, session 1 (live site animation check)
+- Request: open the live site and check the animations. Read-only; no source changes.
+- https://portfolio-ten-jade-55.vercel.app serves `index-6x_zpnKL.js`, the build with the 3D animations.
+- Desktop (1280x800): hero cubes and label, word bands, hero parallax, a section mid swing-in, tilt on the About card, and navigation to About, Skills, Experience, Education, Gallery, Highlights and Contact all landed and settled. No broken images, no horizontal overflow.
+- Phone width (375px): no horizontal overflow, contact cards settled, mobile menu navigation to Experience landed. No console errors.
+- The browser pane often rendered very slowly, so frame rate on the live site was not measured and some readings needed long waits.
+- Noticed: the hero label is hard to read in dark mode; the About card name overlays the face. Not changed.
+- This entry and the pull request 7 merge entries are not committed.
+
+### 2026-12-04, session 1 (hero label contrast)
+- Request: fix the hard-to-read hero label.
+- `Hero.jsx`: the "KNUST · Computer Science" label now has a near-solid background, a cyan border and the main text colour.
+- Verified: build to a temporary folder passed (rerun after the final change); in the local preview the computed text-to-background contrast is 17.1:1 in both themes (the background is 90% opaque, so the photo shifts this slightly).
+- Used a temporary `.claude/launch.json`, then removed it.
+- Not committed or pushed. `client/dist` not rebuilt, so the live site still shows the old label.
+
+### 2026-12-04, session 1 (commit label fix)
+- Request: commit the working tree changes.
+- Rebuilt `client/dist` and committed it with the hero label fix and these notes, including the earlier uncommitted entries, on `cleanup-and-fixes`. Not pushed.
+
+### 2026-12-04, session 1 (push label fix)
+- Eric asked to push. Committed this entry and pushed `cleanup-and-fixes` (label fix `19d78099`). No pull request opened, `main` not changed.
+
+### 2026-12-04, session 1 (label fix pull request)
 - Request: open a pull request from `cleanup-and-fixes` into `main`, ready for review. Not merged.
 - Committed this entry and pushed first.
