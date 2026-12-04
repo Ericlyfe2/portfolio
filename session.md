@@ -157,7 +157,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `539d2936` (pull requests 1 to 9 merged).
+- `origin/main` is at merge commit `f312f516` (pull requests 1 to 10 merged).
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -516,3 +516,23 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-04, session 1 (menu fix pull request)
 - Request: create a pull request for `cleanup-and-fixes` into `main`.
 - No open pull request existed for the branch. Committed this note, pushed, and opened one. Not merged, so the live site is unchanged.
+
+### 2026-12-04, session 1 (Auto-fix on pull request 10)
+- Request: turn on Auto-fix.
+- Opened pull request 10 (https://github.com/Ericlyfe2/portfolio/pull/10) and turned on Auto-fix for it. When read after opening: 2 checks passing, 1 pending, none failing. Not merged.
+- This entry is uncommitted so the checks do not restart.
+
+### 2026-12-04, session 1 (deployment comments on pull request 10)
+- Auto-fix reported two new comments on pull request 10: the Vercel and Cloudflare Pages deployment notices. Neither asks for a change.
+- No code change, reply, commit or push. This entry is uncommitted so the checks do not restart.
+
+### 2026-12-04, session 1 (merge pull request 10)
+- Request: merge pull request 10.
+- Before merging: mergeable and clean; Cloudflare Pages, Vercel and Vercel Preview Comments checks passed.
+- Merged with a merge commit `f312f516`. After fetching, `origin/main` and the branch head `54a3e1d8` have no file differences.
+- Updated the `origin/main` line in section 5. The branch was kept; local `main` was not updated. These notes are uncommitted.
+- Live check after the Vercel production deployment finished: `/og-image.jpg` returns 200 (81353 bytes), the page has the `og:image` tag, and at 375x812 tapping Skills in the menu closed it and scrolled to Skills (53px from the top, 18px above the intended 71), with no console errors. A real phone and a real chat app preview were not tested.
+
+### 2026-12-04, session 1 (commit and push session notes)
+- Request: commit and push `session.md`.
+- Committed the uncommitted entries (Auto-fix, deployment comments and merge of pull request 10) with this one and pushed `cleanup-and-fixes`. Only `session.md` changed. No pull request opened, so these notes are not on `main` yet.
