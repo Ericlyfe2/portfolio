@@ -125,8 +125,8 @@ Helpers: `Icon` (maps old Font Awesome names to lucide icons; unknown names rend
 
 ### Theme and styling
 
-- Dark is the default. Light mode adds the `.light` class on `<html>`.
-- The choice is saved in `localStorage` under `theme`.
+- Light is the default. Light mode is the `.light` class on `<html>`, set in `index.html` itself.
+- A theme is saved only when the visitor uses the toggle, in `localStorage` under `theme-choice` (the old `theme` key is ignored). An inline script in `index.html` applies a saved dark choice before the first paint.
 - Switching uses the View Transitions API (circular wipe), skipped for reduced motion or unsupported browsers.
 - Colours are CSS variables (RGB channels) in `index.css`, exposed as Tailwind colours in `tailwind.config.js`.
 - Fonts: Space Grotesk and JetBrains Mono from Google Fonts.
@@ -157,7 +157,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `539d2936` (pull requests 1 to 9 merged).
+- `origin/main` is at merge commit `f312f516` (pull requests 1 to 10 merged).
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -171,7 +171,7 @@ Server weaknesses, relevant only if it is ever deployed:
 | Medium | `npm audit` reports vulnerabilities in client packages (see the activity log). Not fixed |
 | Low | Revoked SMTP credentials still in git history (section 1) |
 | Low | `client/dist` is still tracked |
-| Low | Saved light theme is applied after React loads, so a dark flash is likely |
+| Low | In light mode the green WhatsApp button text looks faint |
 | Low | Server weaknesses (section 4) |
 | Low | At about 800px wide the navbar logo runs into the first link |
 | Note | `.opencode/skills/portfolio/SKILL.md` is outdated (mentions removed components and packages) |
@@ -514,5 +514,44 @@ Server weaknesses, relevant only if it is ever deployed:
 - Pushed `cleanup-and-fixes` with commit `b1120cd5` and this note. No pull request or merge, so the live site is unchanged.
 
 ### 2026-12-04, session 1 (menu fix pull request)
+- Request: create a pull request for `cleanup-and-fixes` into `main`.
+- No open pull request existed for the branch. Committed this note, pushed, and opened one. Not merged, so the live site is unchanged.
+
+### 2026-12-04, session 1 (Auto-fix on pull request 10)
+- Request: turn on Auto-fix.
+- Opened pull request 10 (https://github.com/Ericlyfe2/portfolio/pull/10) and turned on Auto-fix for it. When read after opening: 2 checks passing, 1 pending, none failing. Not merged.
+- This entry is uncommitted so the checks do not restart.
+
+### 2026-12-04, session 1 (deployment comments on pull request 10)
+- Auto-fix reported two new comments on pull request 10: the Vercel and Cloudflare Pages deployment notices. Neither asks for a change.
+- No code change, reply, commit or push. This entry is uncommitted so the checks do not restart.
+
+### 2026-12-04, session 1 (merge pull request 10)
+- Request: merge pull request 10.
+- Before merging: mergeable and clean; Cloudflare Pages, Vercel and Vercel Preview Comments checks passed.
+- Merged with a merge commit `f312f516`. After fetching, `origin/main` and the branch head `54a3e1d8` have no file differences.
+- Updated the `origin/main` line in section 5. The branch was kept; local `main` was not updated. These notes are uncommitted.
+- Live check after the Vercel production deployment finished: `/og-image.jpg` returns 200 (81353 bytes), the page has the `og:image` tag, and at 375x812 tapping Skills in the menu closed it and scrolled to Skills (53px from the top, 18px above the intended 71), with no console errors. A real phone and a real chat app preview were not tested.
+
+### 2026-12-04, session 1 (commit and push session notes)
+- Request: commit and push `session.md`.
+- Committed the uncommitted entries (Auto-fix, deployment comments and merge of pull request 10) with this one and pushed `cleanup-and-fixes`. Only `session.md` changed. No pull request opened, so these notes are not on `main` yet.
+
+### 2026-12-04, session 1 (light theme first)
+- Request: visitors should see the light theme first, then choose light or dark.
+- Changed `context/ThemeContext.jsx` (default light; saves only on toggle, under `theme-choice`; updates the browser theme colour) and `client/index.html` (`class="light"`, light theme colour, inline script for a saved dark choice). The old `theme` key was written on every visit, so it is ignored: all past visitors see light once, including anyone who had picked dark.
+- Verified on the local dev server: with the old `theme=dark` key the page opened light; toggling to dark survived a reload; toggling back saved light; hero viewed in light at 1280x800; build to a temporary folder passed. Console showed "Transition was aborted ... Document hidden" errors from toggling while the preview pane was hidden. Other sections were not re-viewed; the first-paint behaviour was not timed.
+- Used a temporary `.claude/launch.json`, then removed it.
+- Not committed or pushed. `client/dist` not rebuilt, so the live site is unchanged.
+
+### 2026-12-04, session 1 (commit light theme)
+- Request: commit the working tree changes.
+- Rebuilt `client/dist` and committed it with the light-theme-first source changes and these notes on `cleanup-and-fixes`. Not pushed, so the live site is unchanged.
+
+### 2026-12-04, session 1 (push light theme)
+- Request: push the commit.
+- Pushed `cleanup-and-fixes` with commit `b6ab34d5` and this note. No pull request or merge, so the live site is unchanged.
+
+### 2026-12-04, session 1 (light theme pull request)
 - Request: create a pull request for `cleanup-and-fixes` into `main`.
 - No open pull request existed for the branch. Committed this note, pushed, and opened one. Not merged, so the live site is unchanged.
