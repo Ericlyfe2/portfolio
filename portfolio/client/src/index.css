@@ -289,3 +289,18 @@
   .menu-orb, .menu-grid, .menu-ring, .menu-beam, .menu-spark { animation: none; }
   .menu-beam, .menu-spark { display: none; }
 }
+
+/* Inside the kiln (see components/Kiln.jsx). The bottom fades into the page. */
+.kiln-inside {
+  background:
+    linear-gradient(transparent 82%, rgb(var(--bg-base))),
+    radial-gradient(120% 90% at 50% 110%, #ffb224, #c2410c 30%, #5c1a0a 60%, #1c0703);
+}
+.kiln-ember {
+  position: absolute;
+  top: 100%;
+  border-radius: 9999px;
+  background: #ffd36b;
+  box-shadow: 0 0 12px 3px rgba(255, 138, 30, 0.8);
+  animation: menu-spark linear infinite;
+}

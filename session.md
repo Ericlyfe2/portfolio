@@ -79,9 +79,13 @@ React 18 (JSX, no TypeScript), Vite 8, Tailwind CSS 3, framer-motion, `motion` (
 
 `index.html` → `main.jsx` (StrictMode) → `App.jsx`, which wraps everything in `ThemeProvider` and renders:
 
-`ParticleCanvas` (background) → `Navbar` → `Hero` → `About` → `Skills` → `Experience` → `Education` → `EventGallery` → `Activities` → `Contact` → `Footer`
+`ParticleCanvas` (background) → `Navbar` → `Kiln` → `Hero` → `About` → `Skills` → `Experience` → `Education` → `EventGallery` → `Activities` → `Contact` → `Footer`
 
 There is no router. Navigation is smooth scrolling to section ids.
+
+### Kiln intro
+
+`components/Kiln.jsx`: the first screen. A drawn brick kiln; scrolling (320vh of track, pinned) zooms through its mouth into a fire scene with three pots for GlobalBridge, Noventra Technologies and Crescendo (its own copy of those facts). "Skip intro" jumps to the hero. Not rendered for reduced motion. Because it sits above the hero, the hero parallax is measured from the hero's own top and its entrance plays when it comes into view.
 
 ### Scroll and 3D animations
 
@@ -157,7 +161,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `f312f516` (pull requests 1 to 10 merged).
+- `origin/main` is at merge commit `2fa5727d` (pull requests 1 to 11 merged).
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -555,3 +559,44 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-04, session 1 (light theme pull request)
 - Request: create a pull request for `cleanup-and-fixes` into `main`.
 - No open pull request existed for the branch. Committed this note, pushed, and opened one. Not merged, so the live site is unchanged.
+
+### 2026-12-04, session 1 (Auto-fix on pull request 11)
+- Request: turn on Auto-fix.
+- Opened pull request 11 (https://github.com/Ericlyfe2/portfolio/pull/11) and turned on Auto-fix for it. When read after opening: 1 check passing, 2 pending, none failing. Not merged.
+- This entry is uncommitted so the checks do not restart.
+
+### 2026-12-04, session 1 (deployment comments on pull request 11)
+- Auto-fix reported two new comments on pull request 11: the Vercel and Cloudflare Pages deployment notices. Neither asks for a change.
+- No code change, reply, commit or push. This entry is uncommitted so the checks do not restart.
+
+### 2026-12-04, session 1 (merge pull request 11)
+- Request: merge pull request 11.
+- Before merging: mergeable and clean; Cloudflare Pages, Vercel and Vercel Preview Comments checks passed.
+- Merged with a merge commit `2fa5727d`. After fetching, `origin/main` and the branch head `e08fb2f9` have no file differences.
+- Live check: the site served bundle `index-Cz7ItkYz.js` and opened in light in a browser pane that still held the old `theme=dark` key. The toggle and a real phone were not tested on the live site.
+- Updated the `origin/main` line in section 5. The branch was kept; local `main` was not updated. These notes are uncommitted.
+
+### 2026-12-22, session 2 (project read-through)
+- Request: read the project. Read-only apart from this entry.
+- Read the notes, the client source (config, components, styles), the server and package files. Lock files, `.opencode/` and images were not opened.
+- `git fetch origin`: `cleanup-and-fixes` has no commits that `origin/main` lacks.
+- Noticed: `bg-cyan/8` (`Skills.jsx`) and `border-cyan/12` (`EventGallery.jsx`) are not steps in Tailwind 3's opacity scale, and the built CSS has neither rule (the neighbouring `/10` and `/15` rules are there). Not changed.
+- App not run; live site not opened. Nothing committed or pushed.
+
+### 2026-12-22, session 2 (fix two style classes)
+- Request: fix the styles found in the read-through.
+- `Skills.jsx`: `bg-cyan/8` to `bg-cyan/[0.08]`. `EventGallery.jsx`: `border-cyan/12` to `border-cyan/[0.12]`. A search of `client/src` colour classes found no other opacity values off the multiples of 5.
+- Verified: the first test build showed neither rule, because the edits had dropped the space after each class. Restored the spaces; a second build to a temporary folder passed and its CSS contains both rules. Not viewed in a browser.
+- Not committed or pushed. `client/dist` not rebuilt, so the live site is unchanged.
+
+### 2026-12-22, session 2 (kiln intro)
+- Request: a landing page for the portfolio where scrolling moves into the kiln. Interpreted as an intro scene in front of the existing hero.
+- Added `components/Kiln.jsx`; edited `App.jsx`, `Hero.jsx` and `index.css`. No new packages.
+- Verified on the local dev server at 1024x768 and 375x812: kiln, zoom, fire scene and hero; "Skip intro" (at 375px) lands on the hero; no console errors; no horizontal overflow at 375px; build to a temporary folder passed.
+- Not checked: dark mode, reduced motion, a real phone, frame rate.
+- Used a temporary `.claude/launch.json`, then removed it.
+- Not committed or pushed. `client/dist` not rebuilt, so the live site is unchanged.
+
+### 2026-12-22, session 2 (commit style fix and kiln intro)
+- Request: commit the working tree changes.
+- Rebuilt `client/dist`. Committed the style fix on its own, then the kiln intro with the rebuilt output and these notes, on `cleanup-and-fixes`. Not pushed, so the live site is unchanged.

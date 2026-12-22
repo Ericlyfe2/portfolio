@@ -121,7 +121,10 @@ export default function Hero() {
   const reduce = useReducedMotion()
   const wide = useWide()
   const k = wide ? 1 : 0
-  const { scrollY } = useScroll()
+  const ref = useRef(null)
+  /* Parallax counts from the hero's own top, since the kiln sits above it. */
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', '700px start'] })
+  const scrollY = useTransform(scrollYProgress, [0, 1], [0, 700])
   const textY = useTransform(scrollY, [0, 700], [0, -220 * k])
   const textX = useTransform(scrollY, [0, 700], [0, -160 * k])
   const fade = useTransform(scrollY, [150, 700], [1, 1 - k])
@@ -132,7 +135,7 @@ export default function Hero() {
   const photoTurn = useTransform(scrollY, [0, 700], [0, -40 * k])
 
   return (
-    <section id="hero" className="relative min-h-screen flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-14 lg:gap-12 overflow-hidden section-pad pt-32 pb-28">
+    <section ref={ref} id="hero" className="relative min-h-screen flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-14 lg:gap-12 overflow-hidden section-pad pt-32 pb-28">
       {/* Static background accents - no animations */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div
@@ -157,7 +160,8 @@ export default function Hero() {
       <motion.div
         variants={container}
         initial="hidden"
-        animate="visible"
+        whileInView="visible"
+        viewport={{ once: true }}
       >
         <motion.div
           variants={item}
@@ -234,7 +238,8 @@ export default function Hero() {
       <motion.figure
         className="relative"
         initial={{ opacity: 0, y: 32 }}
-        animate={{ opacity: 1, y: 0 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className={reduce ? undefined : 'float-3d'}>
