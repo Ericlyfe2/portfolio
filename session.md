@@ -604,3 +604,7 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-22, session 2 (push kiln intro)
 - Request: push the branch.
 - Pushed `cleanup-and-fixes` with commits `307986be`, `b1a6a1be` and this note. No pull request or merge, so the live site is unchanged.
+
+### 2026-12-22, session 2 (kiln intro pull request)
+- Request: create a pull request from `cleanup-and-fixes` into `main`, ready for review.
+- No open pull request existed for the branch. Committed this note, pushed, and opened one. Not merged, so the live site is unchanged.
