@@ -104,7 +104,7 @@ export default function Skills() {
             <motion.span
               key={s}
               className="px-4 py-2 rounded-pill text-[0.88rem] font-semibold font-mono text-cyan
-                bg-cyan/8 border border-cyan/25 cursor-default transition-colors duration-fast hover:bg-cyan/15"
+                bg-cyan/[0.08] border border-cyan/25 cursor-default transition-colors duration-fast hover:bg-cyan/15"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}

@@ -28,7 +28,7 @@ function GalleryCard({ item, side }) {
   return (
     <Card3D side={side} tilt={12}>
       <article
-        className="group relative overflow-hidden rounded-card glass border border-cyan/12 p-2 sm:p-3
+        className="group relative overflow-hidden rounded-card glass border border-cyan/[0.12] p-2 sm:p-3
           hover:border-cyan/30 hover:shadow-glow transition-[border-color,box-shadow] duration-200"
       >
         <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan to-purple scale-x-0 group-hover:scale-x-100 origin-left transition-transform ease-out" />
