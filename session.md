@@ -161,7 +161,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `2fa5727d` (pull requests 1 to 11 merged).
+- `origin/main` is at merge commit `ef90782e` (pull requests 1 to 12 merged).
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -608,3 +608,27 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-22, session 2 (kiln intro pull request)
 - Request: create a pull request from `cleanup-and-fixes` into `main`, ready for review.
 - No open pull request existed for the branch. Committed this note, pushed, and opened one. Not merged, so the live site is unchanged.
+
+### 2026-12-22, session 2 (Auto-fix on pull request 12)
+- Request: turn on Auto-fix.
+- Turned it on for https://github.com/Ericlyfe2/portfolio/pull/12. When read after opening: 1 check passing, 2 pending, none failing, mergeable. Not merged.
+- This entry is uncommitted so the checks do not restart.
+
+### 2026-12-22, session 2 (deployment comments on pull request 12)
+- Auto-fix reported two new comments: the Vercel and Cloudflare Pages deployment notices, both reporting success. Neither asks for a change.
+- No code change, reply, commit or push. This entry is uncommitted so the checks do not restart.
+
+### 2026-12-22, session 2 (merge pull request 12)
+- Request: merge pull request 12.
+- Before merging: mergeable and clean; Cloudflare Pages, Vercel and Vercel Preview Comments checks passed on `675a68aa`.
+- Merged with a merge commit `ef90782e`. After fetching, `origin/main` and the branch head have no file differences. The branch was kept; local `main` was not updated.
+- Live check: the Vercel status on the merge commit was success, and the live site served bundle `index-BeY46CkK.js` containing the kiln intro text. The intro was not viewed in a browser on the live site, or on a real phone.
+- Updated the `origin/main` line in section 5. These notes are uncommitted.
+
+### 2026-12-22, session 2 (commit and push session notes)
+- Request: commit and push `session.md`.
+- Committed the uncommitted entries (Auto-fix, deployment comments and merge of pull request 12) with this one and pushed `cleanup-and-fixes`. Only `session.md` changed. No pull request opened, so these notes are not on `main` yet.
+
+### 2026-12-22, session 2 (session notes pull request)
+- Request: create a pull request.
+- No open pull request existed for `cleanup-and-fixes`. Committed this note, pushed, and opened one into `main` for the notes. Not merged.
