@@ -600,3 +600,7 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-22, session 2 (commit style fix and kiln intro)
 - Request: commit the working tree changes.
 - Rebuilt `client/dist`. Committed the style fix on its own, then the kiln intro with the rebuilt output and these notes, on `cleanup-and-fixes`. Not pushed, so the live site is unchanged.
+
+### 2026-12-22, session 2 (push kiln intro)
+- Request: push the branch.
+- Pushed `cleanup-and-fixes` with commits `307986be`, `b1a6a1be` and this note. No pull request or merge, so the live site is unchanged.
