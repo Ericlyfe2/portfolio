@@ -1,4 +1,5 @@
 import Navbar from './components/Navbar'
+import Kiln from './components/Kiln'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
@@ -21,6 +22,7 @@ export default function App() {
         <ScrollProgress />
         <Navbar />
         <main>
+          <Kiln />
           <Hero />
           <ScrollBand top={['Software Engineering', 'Cybersecurity']} bottom={['Python', 'C# / .NET', 'Node.js', 'React']} />
           <ScrollScene from="left"><About /></ScrollScene>
