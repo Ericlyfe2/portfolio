@@ -628,3 +628,7 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-22, session 2 (commit and push session notes)
 - Request: commit and push `session.md`.
 - Committed the uncommitted entries (Auto-fix, deployment comments and merge of pull request 12) with this one and pushed `cleanup-and-fixes`. Only `session.md` changed. No pull request opened, so these notes are not on `main` yet.
+
+### 2026-12-22, session 2 (session notes pull request)
+- Request: create a pull request.
+- No open pull request existed for `cleanup-and-fixes`. Committed this note, pushed, and opened one into `main` for the notes. Not merged.
