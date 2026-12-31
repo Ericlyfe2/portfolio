@@ -161,7 +161,7 @@ Server weaknesses, relevant only if it is ever deployed:
 
 ## 5. Current state of the repository (2026-12-03)
 
-- `origin/main` is at merge commit `ef90782e` (pull requests 1 to 12 merged).
+- `origin/main` is at merge commit `09f12a26` (pull requests 1 to 13 merged).
 - `node_modules` is no longer tracked. Run `npm run install:all` after cloning.
 - `client/dist` is still committed and was rebuilt.
 - No tests, linter or README.
@@ -632,3 +632,23 @@ Server weaknesses, relevant only if it is ever deployed:
 ### 2026-12-22, session 2 (session notes pull request)
 - Request: create a pull request.
 - No open pull request existed for `cleanup-and-fixes`. Committed this note, pushed, and opened one into `main` for the notes. Not merged.
+
+### 2026-12-31, session 2 (Auto-fix on pull request 13)
+- Request: turn on Auto-fix.
+- Turned it on for https://github.com/Ericlyfe2/portfolio/pull/13. At that time: 3 checks passing, none failing or pending, mergeable. Not merged.
+- This entry is uncommitted so the checks do not restart.
+
+### 2026-12-31, session 2 (deployment comments on pull request 13)
+- Auto-fix reported two new comments: the Vercel and Cloudflare Pages deployment notices, both reporting success. Neither asks for a change.
+- No code change, reply, commit or push. This entry is uncommitted so the checks do not restart.
+
+### 2026-12-31, session 2 (merge pull request 13)
+- Request: merge pull request 13.
+- Before merging: clean, 3 checks passed on `25674fee`.
+- Merged with a merge commit `09f12a26`. `origin/main` has the same committed files as the branch head. The branch was kept; local `main` was not updated.
+- Only `session.md` changed, so the live site was not re-checked.
+- Updated the `origin/main` line in section 5. These notes are uncommitted.
+
+### 2026-12-31, session 2 (commit and push session notes)
+- Request: commit and push `session.md`.
+- Committed the uncommitted entries (Auto-fix, deployment comments and merge of pull request 13) with this one and pushed `cleanup-and-fixes`. Only `session.md` changed. No pull request opened, so these notes are not on `main` yet.
